@@ -19,7 +19,10 @@ project:
     - "Kristoffer Josefsson"
 
 classification:
-  arxiv: []
+  arxiv:
+    - "nlin.SI"
+    - "math.CV"
+    - "math-ph"
   msc2020:
     - "37K10"
     - "37K60"
@@ -36,11 +39,48 @@ sources:
         role: "author"
     id: "vbkp-lagrangian-multiforms-2026"
     type: "original-proof"
-    location: "paper/lagrangian-multiforms-kp-bkp.tex"
+    location: "paper/lagrangian-multiforms-kp-bkp.tex (Proposition 2.2, Theorem 7.1)"
     relationship: "formalizes"
     note: "Companion 19-page manuscript included under paper/."
     license: "Apache-2.0"
     author_endorsement: "participated"
+  - title: "Lagrangian multiforms and multidimensional consistency"
+    authors:
+      - "S. B. Lobb"
+      - "F. W. Nijhoff"
+    id: "doi:10.1088/1751-8113/42/45/454013; arXiv:0903.4086"
+    type: "article"
+    relationship: "background"
+    note: "Introduces Lagrangian multiforms and the on-shell closure relation."
+    author_endorsement: "not-contacted"
+  - title: "Lagrangian multiform structure for the lattice KP system"
+    authors:
+      - "S. B. Lobb"
+      - "F. W. Nijhoff"
+      - "G. R. W. Quispel"
+    id: "doi:10.1088/1751-8113/42/47/472002; arXiv:0906.5282"
+    type: "article"
+    relationship: "background"
+    note: "Constructs the discrete KP Lagrangian 3-form whose uniqueness is analyzed here."
+    author_endorsement: "not-contacted"
+  - title: "On the Variational Interpretation of the Discrete KP Equation"
+    authors:
+      - "R. Boll"
+      - "M. Petrera"
+      - "Y. B. Suris"
+    id: "arXiv:1506.00729"
+    type: "article"
+    relationship: "background"
+    note: "Discrete variational / corner-equation formulation of lattice KP and BKP."
+    author_endorsement: "not-contacted"
+  - title: "Lagrangian 3-form structure for the Darboux system and the KP hierarchy"
+    authors:
+      - "F. W. Nijhoff"
+    id: "doi:10.1007/s11005-023-01641-7; arXiv:2206.14338"
+    type: "article"
+    relationship: "background"
+    note: "Background on 3-form Lagrangian multiform structures for KP-type systems."
+    author_endorsement: "not-contacted"
 
 related_formalizations: []
 
@@ -52,6 +92,31 @@ status:
     - "propext"
     - "Classical.choice"
     - "Quot.sound"
+  main_results:
+    - declaration: "VBKPChallenge.thm_holomorphic_conjectureH_at_star"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "VBKPChallenge.thm_holomorphic_conjectureH_zero_at_star"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "VBKPChallenge.thm_holomorphic_stencil_exactness"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "VBKPChallenge.thm_bkp_star_charts_at_star"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
 
 automation:
   methods:
