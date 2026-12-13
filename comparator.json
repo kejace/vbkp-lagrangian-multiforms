@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "VBKPChallenge.thm_holomorphic_conjectureH_at_star",
+    "VBKPChallenge.thm_holomorphic_conjectureH_zero_at_star",
+    "VBKPChallenge.thm_holomorphic_stencil_exactness",
+    "VBKPChallenge.thm_bkp_star_charts_at_star"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

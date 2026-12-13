@@ -1,0 +1,766 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,upref,booktabs,array,enumitem}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+
+\IfFileExists{gitrev.tex}{\input{gitrev.tex}}{\def\gitrev{unknown}}
+
+\hypersetup{
+  pdftitle={Local rigidity of eight-point BKP multiforms and uniqueness for lattice KP},
+  pdfauthor={Kristoffer Josefsson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Ob}{\operatorname{Ob}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\dist}{\operatorname{dist}}
+
+\title{Local rigidity of eight-point BKP multiforms\\
+and uniqueness for lattice KP\\
+{\Large with a variational classification of consistent cube families}}
+\author{Kristoffer Josefsson}
+\date{13 December 2026\\{\small commit \gitrev}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study local holomorphic single-field Lagrangian $3$-forms for the eight-point discrete BKP (Miwa) equation, the six-point discrete KP (octahedron) equation, and five standard families of four-dimensionally consistent multiaffine three-cube equations over $\C$, without any polynomial, rational, or logarithmic ansatz.
+
+For the eight-point BKP equation (and every consistent system of Miwa-type quadrics), we establish rigidity under three local variational tests:
+\textup{(1)} near every torus point ($\tau_v \neq 0$) of the smooth $11$-dimensional main chart of the four-cube variety $V^\circ_{\mathrm{BKP}} \subset \C^{16}$, every holomorphic eight-point $3$-form satisfying the sixteen ambient corner equations is trivial ($L = d_h m + c + R$ with $R_f \in (Q_f)^2$);
+\textup{(2)} near any constant regular solution on $\Z^3$, every autonomous holomorphic eight-point density whose $27$-point planar Euler--Lagrange equation vanishes on the local $19$-dimensional three-dimensional solution germ is a three-dimensional total divergence plus a constant plus a constraint square;
+\textup{(3)} assuming \emph{only} on-shell closure $\sum_f \varepsilon_f \ell_f \circ \pi_f = C$ on a nonempty Zariski-open subset $U_{\mathrm{cl}} \subset V^\circ_{\mathrm{BKP}}$, every holomorphic eight-point $3$-form is locally exact modulo constants, and literally exact when $C = 0$.
+The closure-only obstruction arises from $3$-dimensional intersections of opposite-face cotangent spaces, and is overcome via Tor-independence of opposite-face linear ideals ($I_{\mathrm{obs}} \subset J_l^2$), strict $R$-linearity of the projected dual first prolongation, two exact characteristic-$0$ finite-degree computations, and a first-order holomorphic system extracted from third ambient derivatives.
+
+For the six-point octahedron quadric, a one-dimensional cell class of triangle-additive derivatives exists if and only if the quadric is homogeneous; on the four-cube homogeneous KP variety $V_{\mathrm{KP}} \subset \C^{14}$, every holomorphic corner solution near any torus point is a unique global scalar multiple of the dilogarithm $3$-form modulo exact $2$-face coboundaries, constants, and constraint squares.
+Finally, across the five consistent cube families (Miwa, Schwarzian BKP, edge quadrics, rank-one linear forms, and quartic binomials), no corner-equation solution has a nonzero normalized on-shell class: edge quadrics are eliminated at every regular point by a strictly diagonal $8\times 8$ gluing matrix, while all nonzero classes on the linear census lines and six mixed binomials are strictly of Lagrange-multiplier type.
+\end{abstract}
+
+% ==============================================================================
+\section{Introduction}\label{sec:intro}
+
+The Lagrangian multiform (or pluri-Lagrangian) principle, introduced by Lobb and Nijhoff~\cite{LN09a} and extended to three-dimensional lattices by Lobb, Nijhoff, and Quispel~\cite{LNQ09}, asks for a discrete $k$-form whose action is stationary on every $k$-dimensional lattice hypersurface and closed on solutions.
+In~\cite[\S 3, (3.18)]{LNQ09}, Lobb, Nijhoff, and Quispel constructed an explicit dilogarithm Lagrangian $3$-form for the six-point discrete KP (Hirota--Miwa / octahedron) equation and asked whether eight-point equations of BKP type admit an analogous Lagrangian $3$-form.
+Subsequent developments established the pluri-Lagrangian corner-equation formalism for discrete KP~\cite{BPS15}, Lagrangian $3$-forms for the Darboux system and KP hierarchy~\cite{Nij22}, and continuous or semi-discrete multiforms for dispersionless and Darboux-integrable equations~\cite{FV25,XFP26}.
+
+In this paper we analyze the local single-field eight-point problem for the discrete BKP (Miwa) equation
+\begin{equation}\label{eq:bkp}
+  Q_{\mathrm{BKP}}(\tau)
+  = \tau\,\tau_{123} - \tau_1\tau_{23} + \tau_2\tau_{13} - \tau_3\tau_{12} = 0
+\end{equation}
+and its consistent cube companions, without any ansatz on the functional form of the Lagrangian density.
+Note that requiring the Euler--Lagrange equations to vanish identically on a given local solution germ is weaker than full variational equivalence (which asks for stationarity to reproduce the equation of motion); hence local nonexistence under this weaker condition excludes all stronger multiform formulations on the same stencil and domain.
+
+For lattice BKP we prove local rigidity under three distinct tests:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{Four-cube corner equations} (Theorem~\ref{thm:bkp-nogo}): near any torus point of the smooth $11$-dimensional main chart $V^\circ_{\mathrm{BKP}} \subset \C^{16}$ (and for any consistent system of Miwa-type quadrics with all sixteen star charts), every holomorphic eight-point $3$-form satisfying the sixteen corner equations on $V^\circ_{\mathrm{BKP}}$ has the trivial form $L_f = (d_h m)_f + c_f + R_f$ with $R_f \in (Q_f)^2$.
+  \item \emph{Three-dimensional planar Euler--Lagrange equation} (Theorem~\ref{thm:planar-el-3d}): near any constant regular solution $x \equiv b \neq 0$ on $\Z^3$, every autonomous holomorphic eight-point density $L$ whose $27$-point planar Euler--Lagrange equation vanishes identically on the local $19$-dimensional three-dimensional solution germ is a three-dimensional total divergence $\Delta_1 A + \Delta_2 B + \Delta_3 C$ plus a constant plus $g\,Q_{\mathrm{BKP}}^2$. This test uses no four-dimensional closure hypothesis.
+  \item \emph{On-shell closure alone} (Theorem~\ref{thm:conjh}): dropping all Euler--Lagrange equations and assuming only $\sum_f \varepsilon_f \ell_f \circ \pi_f = C$ on a nonempty Zariski-open neighbourhood $U_{\mathrm{cl}} \subset V^\circ_{\mathrm{BKP}}$, every holomorphic eight-point $3$-form is locally exact modulo constants ($\ell_f = b_f + (d_h m)_f|_{W_f}$ with $\sum_f \varepsilon_f b_f = C$), and literally exact when $C = 0$.
+\end{enumerate}
+
+The closure-only theorem confronts a genuinely different geometric obstruction from the corner and planar-EL problems.
+After separation to a single cube, the cell symbol cohomology vanishes in every degree $d \ge 2$ (Lemma~\ref{lem:universal-symbol}), reducing all-orders rigidity to a finite degree-$2$ rank check and a first-order cell obstruction matrix $\Ob(H)$.
+For closure alone, opposite $3$-faces of the four-cube share no vertex yet their cotangent pullbacks $F_f, F_{\bar f} \subset T^*_a V$ ($\dim F_f = 7$ in $\C^{11}$) intersect in a $3$-dimensional space $U_l = F_f \cap F_{\bar f}$, generating four $\Sym^d(\C^3)$ families of symbol-level closed cochains.
+At a generic rational witness $a^*$, the full symbol cohomology $M_d$ has dimensions $0, 18, 36, 60, 88, \dots$ for $d \ge 2$ (with $16$ of the $18$ cubics coming from the opposite pairs, and $\dim M_d = 4\binom{d+2}{2} - 24$ for all $d \ge 4$).
+No principal-symbol vanishing argument can therefore settle closure-only rigidity.
+We resolve this by passing to the graded dual module $M^\vee$ over $R = \Sym(T_a V)$: Tor-independence of opposite-face linear ideals yields $I_{\mathrm{obs}} = \bigcap_f I_f \subset J_l^2$, making the projected dual first-prolongation map $\phi \circ \delta_1^\vee : I_{\mathrm{obs}} \to \bigoplus_{l=1}^4 R/J_l$ strictly $R$-linear and surjective onto $\im\phi$ in all degrees $d \ge 4$.
+Combined with two exact rank bounds on fifth-order jets ($E_{\mathrm{cl}}(5,4) = 0$) and a first-order holomorphic system extracted from third ambient derivatives, this yields local holomorphic exactness on a single Zariski-open neighbourhood $U_{\mathrm{cl}} \ni a^*$.
+
+Applying the same cell and gluing machinery to the six-point octahedron equation and across five families of four-dimensionally consistent multiaffine cube equations yields two companion results:
+\begin{itemize}
+  \item \emph{Four-cube KP uniqueness} (Theorems~\ref{thm:miwa-oct} and~\ref{thm:kp-4cube}): on the six-point octahedron quadric $c_0 X_0 X_5 + c_1 X_1 X_4 + c_2 X_2 X_3 = c$ ($c_i \neq 0$), a one-dimensional cell class of triangle-additive derivatives exists if and only if $c = 0$; on the four-cube homogeneous KP variety $V_{\mathrm{KP}} \subset \C^{14}$, every holomorphic corner solution near any torus point is a unique global scalar multiple (shared by all eight faces of the germ) of the dilogarithm $3$-form modulo exact $2$-face coboundaries, constants, and constraint squares.
+  \item \emph{Variational classification across consistent cube families} (Theorem~\ref{thm:cube-census}): for the corner equations on the indicated regular loci of the five cube families (Miwa, Schwarzian BKP generically, edge quadrics $E(1,r,0)$ for every $r \neq 0$ and $E(1,-1,1)$, rank-one linear forms, and quartic binomials), no family admits an eight-point Lagrangian $3$-form with nonzero normalized on-shell cohomology class.
+  For the edge quadrics, the unique one-cube cell class is eliminated at every regular point by eight explicit antisymmetric gluing functionals yielding a strictly diagonal $8\times 8$ matrix, while all nonzero classes on the linear census lines and six mixed binomials are strictly of Lagrange-multiplier type.
+\end{itemize}
+
+\paragraph{Formal verification.}
+The accompanying Lean~4 development verifies all algebraic, formal-series, and local holomorphic witness theorems in pure Mathlib without unproved placeholders or trusted external evaluation, using only propositional extensionality, classical choice, and quotient soundness as foundational axioms.
+In particular, it proves holomorphic four-cube off-shell stencil exactness (Proposition~\ref{prop:stencil}), holomorphic Miwa rank-$3$ cell rigidity (Theorem~\ref{thm:miwa-oct}), holomorphic BKP eight-point corner rigidity and strictly three-dimensional planar-EL rigidity at the constant torus point (Theorems~\ref{thm:bkp-nogo} and~\ref{thm:planar-el-3d}), holomorphic four-cube KP uniqueness given a holomorphic reference density (Theorem~\ref{thm:kp-4cube}), and—at the rational witness $a^*$ of Theorem~\ref{thm:conjh}—both all sixteen holomorphic BKP star charts and unconditional local holomorphic closure-only exactness (modulo face constants for constant closure and literally for zero closure, via kernel-checked modular minors, prolongation by differentiation, and a convergent radial first-order linear system).
+Extensions to arbitrary regular base points or a Zariski-open neighbourhood of $a^*$, as well as exact graded-module checks, remain marked \textup{(paper proof)} or \textup{(computation)}, respectively.
+
+% ==============================================================================
+\section{Consistent cube families, varieties, and star charts}\label{sec:setup}
+
+\subsection{Combinatorics of the three-cube and four-cube}
+Label the vertices of the elementary three-cube $\{0,1\}^3$ by slots $0,\dots,7$ via binary coordinates:
+\[
+  0=000,\quad 1=100,\quad 2=010,\quad 3=001,\quad
+  4=110,\quad 5=101,\quad 6=011,\quad 7=111,
+\]
+with antipode $\bar s = 7 - s$.
+Label the $16$ vertices of the four-cube $\{0,1\}^4$ by subsets $I \subseteq \{1,2,3,4\}$ (equivalently decimal bitmasks $v = \sum_{d \in I} 2^{d-1} \in \{0,\dots,15\}$), with Hamming weight $|v| = |I|$.
+Note that in the three-cube slot table, slots $3$ and $4$ correspond to decimal bitmasks $4$ and $3$ respectively; throughout, subset subscripts denote coordinate directions, and decimal bitmask pairs are always labelled explicitly.
+
+The four-cube has eight $3$-faces $f = 2(l-1) + s \in \{0,\dots,7\}$, where $l \in \{1,2,3,4\}$ is the omitted coordinate direction and $s \in \{0,1\}$ selects the lower or upper face, with standard boundary orientation
+\[
+  \varepsilon_f = (-1)^{l-1} (2s - 1),
+\]
+giving the sign vector $(-1,+1,+1,-1,-1,+1,+1,-1)$ for $f = 0,\dots,7$.
+On each $3$-face $f$, the three remaining directions $j < k < m$ are placed in increasing order onto slots $0,\dots,7$, and $3$-form densities $L_f$ are oriented in this increasing order (negating under orientation reversal).
+The four-cube has $24$ two-faces $\sigma$; within a containing $3$-face $f$, fixing local direction $j \in \{1,2,3\}$ to side $t \in \{0,1\}$ gives induced incidence sign $e_{f\sigma} = (-1)^{j-1}(2t-1)$, so the two $3$-faces $f, g$ sharing $\sigma$ satisfy $\varepsilon_f e_{f\sigma} + \varepsilon_g e_{g\sigma} = 0$.
+
+\subsection{Consistent multiaffine cube families}
+\begin{definition}[Consistent multiaffine cube equation]\label{def:consistent}
+A \emph{multiaffine cube polynomial} is a polynomial $R(X_0,\dots,X_7) \in \C[X_0,\dots,X_7]$ of degree at most $1$ in each variable.
+It has \emph{full support} if all eight partial derivatives $\partial_{X_s} R$ are nonzero polynomials.
+It is \emph{four-dimensionally consistent} (in the autonomous ordered sense) if, placing $R = 0$ on all eight $3$-faces of $\{0,1\}^4$ with generic initial data $\{x_I : |I| \le 2\}$, the four lower faces uniquely determine the four weight-$3$ values $x_{ijk}$ and the four upper faces yield the same rational expression for $x_{1234}$.
+\end{definition}
+
+We investigate the following five irreducible full-support families of four-dimensionally consistent multiaffine cube equations:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item \emph{Miwa-type quadrics:} $M_r = X_0 X_7 + r(X_1 X_6 - X_2 X_5 + X_3 X_4)$ ($r \neq 0$), including lattice BKP ($r = -1$); at the cell level and for conditional consistent systems we also treat general Miwa quadrics $\sum_P c_P X_v X_{\bar v} - c$ ($c_P \neq 0$);
+  \item \emph{Schwarzian BKP} (untwisted): $(X_1 - X_3)(X_2 - X_7)(X_5 - X_4)(X_6 - X_0) - (X_3 - X_2)(X_7 - X_1)(X_0 - X_5)(X_4 - X_6) = 0$;
+  \item \emph{Edge quadrics:} $E(1,r,0) = (X_0 + r X_2)(r X_7 + X_5) - (X_1 + r X_4)(X_3 + r X_6)$ ($r \neq 0$) and $E(1,-1,1) = (X_0 - X_2 + 1)(-X_7 + X_5 + 1) - (X_1 - X_4 + 1)(X_3 - X_6 + 1)$;
+  \item \emph{Rank-one linear forms:} $\ell_{p,q,r} = X_0 + p X_1 + q X_2 + r X_3 + pq X_4 + pr X_5 + qr X_6 + pqr X_7$ ($pqr \neq 0$) and their essential affine shifts $\ell_{p,q,r} + 1$ when $(1+p)(1+q)(1+r) = 0$ (otherwise a constant shift is removable by a common translation);
+  \item \emph{Quartic binomials:} $B_A(\kappa) = \prod_{v \in A} X_v - \kappa \prod_{v \notin A} X_v$ ($\kappa \neq 0$) for the six mixed $4$-subsets $A \in \{0167, 0257, 0347, 1457, 2467, 3567\}$ and the symmetric subset $A = 1237$.
+\end{enumerate}
+For M\"obius level-twists of Schwarzian BKP (acting by $g^{-1}$ at slot $0$ and $g$ at slot $7$), the four-cube vertex-level change of variables $(g^{-1}, 1, 1, g, g)$ by weight reduces the twisted equations to the untwisted equation away from poles and nonunit clearing factors, preserving face ideals, ideal squares, and $2$-face supports.
+
+\subsection{The four-cube BKP variety and star charts}
+Let $V_{\mathrm{BKP}} \subset \C^{16}$ be the zero locus of the eight face equations $Q_f(x|_f) = 0$ obtained from~\eqref{eq:bkp}.
+On the $11$-star chart at vertex $\varnothing$ (free coordinates $x_I$ with $|I| \le 2$, $x_\varnothing \neq 0$), solving the four lower faces and one upper face (with a nonzero weight-$1$ pivot) gives
+\begin{equation}\label{eq:bkp-chart}
+  x_{ijk} = \frac{x_i x_{jk} - x_j x_{ik} + x_k x_{ij}}{x_\varnothing}, \qquad
+  x_{1234} = \frac{x_{12} x_{34} - x_{13} x_{24} + x_{14} x_{23}}{x_\varnothing}.
+\end{equation}
+All eight BKP face equations vanish identically on~\eqref{eq:bkp-chart}.
+Let $V^\circ_{\mathrm{BKP}}$ denote the smooth $11$-dimensional open torus locus on the closure of this graph where all sixteen coordinates $\tau_v \neq 0$.
+At any vertex $v$ of $V^\circ_{\mathrm{BKP}}$, the four incident face equations pivot on the four distance-$3$ vertices from $v$ (one each), and an opposite face pivots on the distance-$4$ vertex; the resulting $5\times 5$ Jacobian minor is triangular with nonzero slope product, so all sixteen star charts exist and every face projection $\pi_f : V^\circ_{\mathrm{BKP}} \to W_f$ is a submersion.
+
+\begin{remark}[An extra $8$-dimensional component of $V_{\mathrm{BKP}}$ (paper proof)]\label{rem:extra-comp}
+The full variety $V_{\mathrm{BKP}}$ is reducible: the $8$-dimensional coordinate subspace $V_{\mathrm{even}} := \{x_v = 0 \text{ for all } |v| \text{ even}\}$ lies in $V_{\mathrm{BKP}}$.
+At $x_1 = x_{234} = 1$ with all other coordinates zero, the eight face gradients on the eight even columns are signed standard basis vectors in distinct columns, proving generic Jacobian rank $8$ and hence a separate component.
+Near a generic point of $V_{\mathrm{even}}$, setting $L_f = x_e^2$ for one even vertex $e \in f$ and $L_g = 0$ for $g \neq f$ satisfies all sixteen corner equations on $V_{\mathrm{even}}$, while its quadratic part $x_e^2$ does not lie in the span of the squared face normals (which form a basis of the even covectors, none proportional to $dx_e$).
+Thus nonexistence requires a base point on the regular main chart $V^\circ_{\mathrm{BKP}}$.
+\end{remark}
+
+% ==============================================================================
+\section{Lagrangian 3-forms, stencil exactness, and constraint squares}\label{sec:cohomology}
+
+\begin{definition}[Local eight-point $3$-form and pluri-Lagrangian tests]\label{def:3form}
+Let $V \subset \C^{16}$ be a smooth $11$-dimensional local solution germ of a consistent cube system $Q_f = 0$ ($f = 0,\dots,7$) near a \emph{regular point} $x^* \in V$, meaning that all eight slopes $n_{f,s} = \partial_{X_s} Q_f(x^*|_f)$ are nonzero on every face and all sixteen star charts exist near $x^*$ (so each face projection $\pi_f : V \to W_f := \{Q_f = 0\}$ is a submersion).
+A local \emph{eight-point $3$-form} near $x^*$ is a tuple $L = (L_f)_{f=0}^7$ of holomorphic (or formal) germs $L_f$ on polydisc neighbourhoods of $x^*|_f \in \C^8$, with four-cube action $S := \sum_{f=0}^7 \varepsilon_f L_f(x|_f)$.
+A $3$-form is \emph{autonomous} if $L_{2(l-1)} = L_{2(l-1)+1}$ as functions of the eight ordered face slots for each $l \in \{1,2,3,4\}$.
+Following~\cite{LNQ09,BPS15,Nij22}, we consider:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item \emph{On-shell closure:} $S|_V \equiv \mathrm{const}$;
+  \item \emph{Corner equations:} $\partial_{x_v} S|_V \equiv 0$ for all $16$ vertices $v \in \{0,1\}^4$;
+  \item \emph{Double zero:} $S - S(x^*) \in I_V^2$, where $I_V = (Q_f : f = 0,\dots,7)$;
+  \item \emph{Normal nondegeneracy:} assuming \textup{(ii)}, $\rank \Hess(S)(x^*) = \operatorname{codim} V = 5$ (which is sufficient for the corner equations to cut out $V$ locally by the implicit function theorem).
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[Four-cube off-shell stencil exactness (paper proof)]\label{prop:stencil}
+Let $C^p = \bigoplus_{\dim g = p} \C[[x_g]]$ be the off-shell cubical cochain complex of the four-cube in centered vertex deviations $x_g$, with differential $d_h$ given by the signed sum of coordinate-projection pullbacks.
+Then $H^p(C^\bullet) = 0$ for $1 \le p \le 3$ and $H^0(C^\bullet) = \C$.
+In particular, if $M = (M_f)$ satisfies $\sum_f \varepsilon_f M_f \equiv C$ off-shell, then $M = d_h m + b$ for a $2$-cochain $m = (m_\sigma)$ of $2$-face series and constants $b = (b_f)$ with $\sum_f \varepsilon_f b_f = C$.
+The same holds for polynomials of bounded degree and for convergent power series on compatible polydiscs.
+\end{proposition}
+\begin{proof}
+Subtract a constant cochain $b$ with $\sum_f \varepsilon_f b_f = C$.
+Since $d_h$ preserves monomials, $C^\bullet$ splits as a direct product over monomials $\mu$ (direct sum for polynomials) of subcomplexes $C^\bullet(\mu) = \bigoplus_{g \supseteq \operatorname{supp}\mu} \C \cdot \mu$.
+For $\mu = 1$, $C^\bullet(1)$ is the cellular cochain complex of the four-cube, with $H^0 = \C$ and $H^p = 0$ ($p \ge 1$).
+For any nonconstant monomial $\mu$, let $K(\mu)$ be the smallest face containing $\operatorname{supp}\mu$ ($\dim K(\mu) = k$).
+If $k = 4$, $C^\bullet(\mu) = \C$ sits in degree $4$ only.
+If $k \le 3$, ordering the $4 - k$ releasable directions identifies $C^\bullet(\mu)$ (after sign rescaling) with exterior multiplication by a vector of $\pm 1$ entries; contracting against a dual coordinate covector gives a homotopy $d_h h + h d_h = \mathrm{id}$ with coefficients in $\{0, \pm 1\}$.
+Because each monomial is reassigned among finitely many faces with uniformly bounded coefficients, absolute convergence is preserved on smaller compatible polydiscs.
+\end{proof}
+
+\begin{definition}[Solutions, trivial forms, multiplier classes, and ambient complexes]\label{def:sol-triv-mult}
+Near a regular point $x^* \in V$, let $A^\bullet$ be the cubical cochain complex of holomorphic germs on faces of $\{0,1\}^4$, let $I^\bullet \subset A^\bullet$ be the subcomplex with $I^p = 0$ for $p \le 2$, $I^3 = \bigoplus_{f=0}^7 (Q_f)$, and $I^4 = (Q_f : f = 0,\dots,7)$, and let $I^{[2]} \subset I^\bullet$ denote the subcomplex of termwise ideal squares ($(I^{[2]})^3 = \bigoplus_f (Q_f)^2$, $(I^{[2]})^4 = (I^4)^2$).
+Define the spaces of local eight-point $3$-forms:
+\begin{align*}
+  \mathrm{Sol}  &:= \big\{L : \partial_v S|_V = 0\ \text{for all } v \in \{0,1\}^4\big\}, \\
+  \mathrm{Triv} &:= \big\{d_h m + b + R : m_\sigma \text{ a $2$-face germ},\ b_f \in \C,\ R_f \in (Q_f)^2\big\}, \\
+  \mathrm{Mult} &:= \big\{L \in \mathrm{Sol} : \exists\, m, b\ \text{such that } L_f|_{W_f} = (d_h m + b)_f|_{W_f}\ \forall f\big\}.
+\end{align*}
+Thus $\mathrm{Triv} \subseteq \mathrm{Mult} \subseteq \mathrm{Sol}$.
+For $L \in \mathrm{Sol}$, the action $S|_V$ is constant; setting $b_f := L_f(x^*|_f)$ gives $d_h(L - b)|_V = 0$, defining the normalized on-shell cohomology class $\Phi(L) := [(L_f - b_f)|_{W_f}] \in H^3(A^\bullet / I^\bullet)$.
+\end{definition}
+
+\begin{proposition}[Cohomological exact sequence (paper proof)]\label{prop:exact-seq}
+The normalized on-shell map $\Phi : \mathrm{Sol} \to H^3(A^\bullet/I^\bullet)$ is independent of the choice of constants with the same signed sum and induces a short exact sequence
+\[
+  0 \longrightarrow \mathrm{Mult}/\mathrm{Triv}
+    \longrightarrow \mathrm{Sol}/\mathrm{Triv}
+    \xrightarrow{\ \Phi\ } \ker\big(\partial : H^3(A^\bullet/I^\bullet) \to H^4(I^\bullet/I^{[2]})\big)
+    \longrightarrow 0.
+\]
+Every class in $\mathrm{Mult}/\mathrm{Triv}$ has a representative $L_f = g_f Q_f$, whose corner equations reduce to $\sum_f \varepsilon_f \lambda_f\, dQ_f = 0$ on $V$ where $\lambda_f = (g_f|_{W_f}) \circ \pi_f$.
+\end{proposition}
+\begin{proof}
+Any two constant tuples with the same signed sum differ by a closed constant cochain, which is exact in $A^\bullet$ by Proposition~\ref{prop:stencil}.
+Clearly $\Phi(\mathrm{Triv}) = 0$ and $\ker\Phi = \mathrm{Mult}$.
+For the image, consider the short exact sequence of complexes $0 \to I^\bullet/I^{[2]} \to A^\bullet/I^{[2]} \to A^\bullet/I^\bullet \to 0$.
+A cocycle $[\ell] \in H^3(A^\bullet/I^\bullet)$ lifts to an ambient $3$-cochain $L$ with $d_h L \in I^4$, and $\partial[\ell] = 0$ in $H^4(I^\bullet/I^{[2]})$ if and only if subtracting some $R \in I^3$ yields $d_h(L - R) \in (I^4)^2$.
+In local coordinates $(u,t)$ on $\C^{16}$ with $V = \{t = 0\}$, since the triangular minor of Section~\ref{sec:setup} identifies $I^4$ with the ideal of $V$, membership $S \in (I^4)^2$ is equivalent to $S|_V = 0$ and $\partial_v S|_V = 0$ for all $v$, i.e.\ $L - R \in \mathrm{Sol}$ with normalized restriction $[\ell]$.
+Finally, for $L \in \mathrm{Mult}$, subtracting $d_h m + b \in \mathrm{Triv}$ gives $L_f|_{W_f} = 0$, so smooth division by $Q_f$ yields $L_f = g_f Q_f$ and $\partial_v S|_V = \sum_{f \ni v} \varepsilon_f (g_f \circ \pi_f)\,\partial_v Q_f|_V$.
+\end{proof}
+
+\begin{proposition}[Generic constraint squares at a fixed regular point (paper proof)]\label{prop:squares}
+Every constraint-square cochain $L_f = h_f Q_f^2 \in \mathrm{Triv}$ satisfies \textup{(i)}--\textup{(iii)} identically.
+At any fixed regular point $x^* \in V$, there is a nonempty Zariski-open set of constant weights $(h_f) \in \C^8$ for which $\rank \Hess(\sum_f \varepsilon_f h_f Q_f^2)(x^*) = 5 = \operatorname{codim} V$, so condition~\textup{(iv)} holds locally.
+\end{proposition}
+\begin{proof}
+Let $J$ be the $8 \times 16$ Jacobian matrix with rows $dQ_f(x^*)$ and $D = \operatorname{diag}(\varepsilon_f h_f)$.
+Then $\Hess(S)(x^*) = 2 J^t D J$.
+Because $V$ is smooth of codimension $5$ at $x^*$, $J$ has five linearly independent rows.
+Setting $\varepsilon_f h_f = 1$ on those five rows and $0$ on the remaining three makes $D J$ surjective onto $\C^5$ and $J^t D$ injective on $\C^5$, so $\rank(2 J^t D J) = 5$.
+Nonvanishing of a $5 \times 5$ minor gives a nonempty open set of constant weights at $x^*$.
+\end{proof}
+
+\begin{remark}
+Uniform weights $h_f \equiv 1$ do not achieve rank $5$ at every regular torus point of BKP: at the all-ones solution $\tau_v \equiv 1$, the face gradient in slot order is $(1,-1,1,-1,-1,1,-1,1)$, and the vector $w$ with $w_v = 0$ for $|v| \le 2$, $w_v = 1$ for $|v| = 3$, and $w_{1234} = 2$ satisfies $Jw = (1,\dots,1)^t$ while $J^t \varepsilon = 0$, so $\Hess(S) w = 0$ with $w \notin \ker J$, giving $\rank \Hess(S) \le 4$.
+Nevertheless, Proposition~\ref{prop:squares} shows that condition~\textup{(iv)} does not separate nontrivial Lagrangians from constraint squares.
+\end{remark}
+
+% ==============================================================================
+\section{Cell separation: four-cube corners and three-dimensional planar EL}\label{sec:separation}
+
+\begin{definition}[Two-face-additive cell space]\label{def:Pv}
+On a single three-cube $W = \{R = 0\} \subset \C^8$ near a regular point $a$ (all slopes $\partial_{X_s} R(a) \neq 0$), eliminate $X_{\bar v}$ using $R = 0$ to obtain seven independent local coordinates $\{X_w : w \neq \bar v\}$ on $W$.
+Denote by $P_v$ the space of germs of holomorphic functions of these seven coordinates that decompose as sums of three functions supported on the three $2$-faces containing vertex $v$ (for $v = 0$, the three $2$-faces $\{0,1,2,4\}$, $\{0,1,3,5\}$, $\{0,2,3,6\}$).
+\end{definition}
+
+\begin{lemma}[Four-cube corner separation (paper proof)]\label{lem:bkp-sep}
+Let $V \subset \C^{16}$ be a smooth $11$-dimensional local solution germ near a regular point $x^*$ where all sixteen star charts exist.
+If $L = (L_f)$ satisfies the sixteen corner equations on $V$, then on every $3$-face $f$ and at every vertex $v \in f$, the restricted ambient derivative $p_{f,v} := (\partial_{x_v} L_f)|_{W_f}$ lies in $P_v$.
+Moreover, in each star chart, the signed sum of the four extended derivatives vanishes identically in the $11$ free star variables.
+\end{lemma}
+\begin{proof}
+At vertex $v = \varnothing$, the star chart eliminates the four distance-$3$ vertices using the four incident lower face equations (each depending only on the seven remaining variables of its own face) and $x_{1234}$ using an upper face equation, leaving the $11$ coordinates of weight $\le 2$ as free holomorphic variables on $V$.
+In these coordinates, for face $f = (4,0)$ (non-antipode variables $x_\varnothing, x_1, x_2, x_3, x_{12}, x_{13}, x_{23}$), the seven differential operators
+\begin{equation}\label{eq:sr-ops}
+  \partial_{12}\partial_{13},\ \partial_{12}\partial_{23},\ \partial_{13}\partial_{23},\
+  \partial_{12}\partial_{3},\ \partial_{13}\partial_{2},\ \partial_{23}\partial_{1},\
+  \partial_{1}\partial_{2}\partial_{3}
+\end{equation}
+annihilate all three other incident faces identically, because each subset uses all three directions $\{1,2,3\}$ and lies in no other lower face.
+Applying~\eqref{eq:sr-ops} to $\sum_{l=1}^4 \varepsilon_{(l,0)} p_{(l,0),\varnothing} = 0$ and dividing by $\varepsilon_{(4,0)}$ shows that $p_{(4,0),\varnothing}$ is killed by the Stanley--Reisner ideal of the three $2$-faces through $\varnothing$.
+Every surviving Taylor monomial lies in at least one of those three $2$-faces; assigning each monomial to its first containing $2$-face splits $p_{(4,0),\varnothing}$ into three convergent $2$-face functions on a polydisc, giving $p_{(4,0),\varnothing} \in P_\varnothing$.
+Relabelling the four-cube directions at any other center $v$ gives $p_{f,v} \in P_v$ for all $f$ and $v \in f$.
+Because each extended $p_{f,v}$ is independent of its antipode, it uses only the $11$ free coordinates of the star at $v$, so the corner equation holds as an ambient identity in those $11$ variables.
+\end{proof}
+
+The exact same seven Stanley--Reisner annihilators arise in a purely three-dimensional setting on $\Z^3$, with no four-cube and no closure relation.
+
+\begin{lemma}[Strictly three-dimensional planar-EL separation (paper proof)]\label{lem:planar-el-sep}
+Let $R(X) = 0$ be a multiaffine cube equation and consider the $27$-point stencil $\{-1,0,1\}^3 \subset \Z^3$, covered by the eight elementary cubes $C_{a,b,c} = \{a,a+1\}\times\{b,b+1\}\times\{c,c+1\}$ for $(a,b,c) \in \{-1,0\}^3$, cutting out $V_{\mathrm{3D}} \subset \C^{27}$.
+Near any regular $3$D solution $x^* \in V_{\mathrm{3D}}$ (all slopes $\partial_{X_s} R(x^*|_{C_{a,b,c}}) \neq 0$), suppose eight holomorphic densities $L_{a,b,c}$ satisfy the planar $3$D Euler--Lagrange equation at $(0,0,0)$ identically on $V_{\mathrm{3D}}$:
+\[
+  E_L(x) := \sum_{s \in \{0,1\}^3} \frac{\partial L_{-s}}{\partial X_s}\big(x|_{C_{-s}}\big) = 0.
+\]
+Then for every $s \in \{0,1\}^3$, the restricted derivative $p_s := (\partial_{X_s} L_{-s})|_{W}$ on cube $C_{-s}$ lies in $P_s$.
+\end{lemma}
+\begin{proof}
+Each of the eight far corners $(\pm 1, \pm 1, \pm 1)$ of $\{-1,0,1\}^3$ belongs to a unique elementary cube $C_{a,b,c}$.
+Since all corner slopes are nonzero, the Jacobian of the eight cube equations with respect to the eight corners is diagonal and invertible, so the $19$ non-corner vertices $u$ form free holomorphic coordinates on $V_{\mathrm{3D}}$ near $x^*$, with each eliminated corner depending only on the seven non-corner vertices of its unique cube.
+
+For the positive cube $C_{0,0,0}$ (non-corner slots $0=(0,0,0)$, $1=(1,0,0)$, $2=(0,1,0)$, $3=(0,0,1)$, $4=(1,1,0)$, $5=(1,0,1)$, $6=(0,1,1)$), a subset of these seven sites lies in $C_{0,0,0}$ and in no other cube $C_{a,b,c}$ precisely when the union of its positive coordinate directions is $\{1,2,3\}$.
+The minimal such subsets are precisely the seven supports $\{4,5\}, \{4,6\}, \{5,6\}, \{4,3\}, \{5,2\}, \{6,1\}, \{1,2,3\}$ of~\eqref{eq:sr-ops}.
+Applying the corresponding seven partial derivative operators to $E_L(x(u)) = 0$ annihilates all seven other cubes identically, forcing $p_0 \in P_0$ on a polydisc.
+Reflecting the site coordinates by $(-1)^{s_i}$ yields $p_s \in P_s$ on $C_{-s}$ for every $s \in \{0,1\}^3$.
+\end{proof}
+
+% ==============================================================================
+\section{Universal symbol lemma and first-order cell obstruction}\label{sec:cell}
+
+\begin{definition}[Cell problem and symbol spaces]\label{def:cell-problem}
+On a single regular three-cube $W = \{R = 0\} \subset \C^8$ near $a$ with slopes $n_v = \partial_v R(a) \neq 0$, the \emph{cell problem} asks for $p = (p_v)$ with $p_v \in P_v$ such that $\omega = \sum_v p_v\,dX_v$ satisfies $\iota_W^*(d\omega) = 0$.
+On the six-point octahedron $W = \{R = 0\} \subset \C^6$ (slots $1,\dots,6$ with antipodal pairs $(1,6),(2,5),(3,4)$), we use the \emph{six-triangle stencil} obtained by deleting slots $0$ and $7$ from the six cube squares: $\{1,2,4\}$, $\{1,3,5\}$, $\{2,3,6\}$, $\{1,4,5\}$, $\{2,4,6\}$, $\{3,5,6\}$, and define $P_v$ analogously as sums of functions of the three triangles containing $v$ (independent of its antipode).
+Trivial cell solutions are ambient gradients $p_v = \partial_v M$ of $2$-face (resp.\ six-triangle) sums $M$.
+The degree-$d$ \emph{symbol space} at normal $n$ is
+\[
+  G_d(n) := \Big\{p = (p_v) : p_v \in P_v^{(d)},\ \iota_{H_n}^* d\!\Big(\sum_v p_v\,dt_v\Big) = 0\Big\},
+  \qquad H_n := \Big\{\sum_v n_v t_v = 0\Big\},
+\]
+with trivial subspace $T_d \subset G_d(n)$ of gradients of degree-$(d+1)$ $2$-face (resp.\ six-triangle) sums.
+\end{definition}
+
+\begin{lemma}[Universal symbol lemma (paper proof)]\label{lem:universal-symbol}
+At any regular point $a \in W$ (all slopes $n_v \neq 0$), the diagonal scaling $s = D_n t$ ($s_v = n_v t_v$, with covector scaling $p_v \mapsto n_v^{-1} p_v \circ D_n^{-1}$) identifies $G_d(n)$ with $G_d(1,\dots,1)$, preserving $T_d$.
+Consequently, at every regular point of every multiaffine cube equation (resp.\ six-triangle octahedron equation), $\dim G_d = \dim T_d$ for all $d \ge 2$, while $\dim(G_1/T_1) = e$ with $e = 3$ (cube) or $e = 2$ (octahedron).
+\end{lemma}
+\begin{proof}
+The scaling $D_n$ preserves coordinate faces and maps $H_n$ onto $H_1$.
+For $d = 2$ at $n = (1,\dots,1)$, using tangent basis vectors $T_i = e_i - e_0$ and taking the coefficient of tangent coordinate $k$ in $d\omega(T_i, T_j)$ yields one fixed integer matrix for each cell type: $147 \times 176$ of rank $96$ ($\dim G_2 = 80 = 8 + 2\cdot 24 + 6\cdot 4 = \dim T_2$) for the three-cube, and $50 \times 72$ of rank $36$ ($\dim G_2 = 36 = 6 + 2\cdot 12 + 6 = \dim T_2$) for the octahedron (where Euler's identity shows that the gradients of allowed cubic monomials are independent; rational rank persists over $\C$).
+
+For $d \ge 3$, differentiating $\omega$ along any tangent vector $u \in H_1$ preserves $P_v$ and lowers degree by $1$, so by induction every tangent derivative of the ambient $2$-form $\Omega = d\omega$ vanishes.
+By homogeneity, $\Omega = \lambda^{d-1}\Omega_0$ where $\lambda = \sum_v t_v$ and $\Omega_0$ is a constant $2$-form.
+Because $p_v$ is independent of $t_{\bar v}$, $\partial_{\bar v}\partial_{\bar w}\Omega_{vw} = 0$, which gives $(d-1)(d-2)\lambda^{d-3}(\Omega_0)_{vw} = 0$; since $d \ge 3$, $\Omega_0 = 0$.
+Thus $d\omega = 0$ identically in ambient variables, and Euler's homotopy $M = (\sum_v t_v p_v)/(d+1)$ preserves face support and satisfies $dM = \omega$, proving $G_d = T_d$.
+
+For $d = 1$, a constant $2$-form $\Omega$ vanishing on $H_1 = \ker ds$ ($s = \sum_v t_v$) has the form $\Omega = ds \wedge d\gamma$ for a linear form $\gamma = \sum_v \rho_v t_v$ (unique modulo $s$).
+Antipode independence $\Omega_{v\bar v} = 0$ forces $\rho_v = \rho_{\bar v} =: \rho_{P(v)}$ on every antipodal pair $P$, leaving $e = 4 - 1 = 3$ (cube) or $e = 3 - 1 = 2$ (octahedron) parameters.
+Each parameter is realized by the supported linear $1$-form $\omega_1 = \frac{1}{2}(s\,d\gamma - \gamma\,ds)$, with $D_{vw} = \frac{1}{2}(\rho_{P(v)} - \rho_{P(w)})$, and any residual symmetric matrix with zero antipodal entries integrates to a supported quadratic potential.
+\end{proof}
+
+\begin{proposition}[Universal first-order obstruction (paper proof)]\label{prop:universal-ob}
+In scaled centered coordinates $t_v = n_v(X_v - a_v)$, write $F(t) = \sum_v t_v + \frac{1}{2} t^T H t + O(t^3)$ with $H_{vw} = \partial_v\partial_w R(a)/(n_v n_w)$ ($H_{vv} = 0$), $s = \sum_v t_v$, and $h = \frac{1}{2} t^T H t$.
+A first-order class represented by $\omega_1 = \frac{1}{2}(s\,d\gamma - \gamma\,ds)$ extends through second order if and only if there exists a supported quadratic $1$-form $\omega_2$ such that
+\begin{equation}\label{eq:ob-2}
+  d\omega_2|_{\ker ds} = (dh \wedge d\gamma)|_{\ker ds}.
+\end{equation}
+In bases for $G_2$ and $G_1/T_1$, \eqref{eq:ob-2} has the form $A_2 z = -A_{1\to 2}(H) X_{\mathrm{exc}} x$, solvable if and only if $\Ob(H) x := Y^T A_{1\to 2}(H) X_{\mathrm{exc}} x = 0$, where $Y$ spans $\ker A_2^T$ ($\dim Y = 51$ for the cube, $14$ for the octahedron).
+Thus the space of first-order classes modulo trivial jets extending through second order has dimension $E(2,1) = e - \rank \Ob(H)$, and the map from holomorphic cell solutions modulo ambient gradients to $\ker\Ob(H)$ is injective.
+\end{proposition}
+\begin{proof}
+Substituting $ds = -dh + O(t^2)$ on $W = \{F = 0\}$ into $d(\omega_1 + \omega_2) = ds \wedge d\gamma + d\omega_2$ gives~\eqref{eq:ob-2} at leading order.
+If two holomorphic cell solutions agree modulo trivial gradients through first order, subtracting those gradients and successively removing higher leading homogeneous terms via Lemma~\ref{lem:universal-symbol} shows their extended difference has formally vanishing ambient curl; since it is holomorphic, its curl vanishes identically, and radial integration with support splitting gives a convergent supported potential.
+\end{proof}
+
+\begin{theorem}[Miwa rank-$3$ rigidity and octahedron dichotomy (paper proof)]\label{thm:miwa-oct}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item \emph{Miwa cells:} For $R = \sum_P c_P X_v X_{\bar v} - c$ ($c_P \neq 0$, any $c \in \C$) and any point $a \in W \cap (\C^*)^8$, set $\kappa_P = (c_P a_v a_{\bar v})^{-1} \in \C^*$. Then $\rank \Ob(H) = 3$, so every holomorphic cell solution is trivial at every point of $W \cap (\C^*)^8$.
+  \item \emph{Octahedron cells:} For $R = c_0 X_0 X_5 + c_1 X_1 X_4 + c_2 X_2 X_3 - c$ ($c_i \neq 0$, slots shifted to $0,\dots,5$) at any $a \in W \cap (\C^*)^6$, set $\kappa_i = (c_i a_i a_{5-i})^{-1}$. Then every surviving first-order pair vector $(\rho_0,\rho_1,\rho_2)$ satisfies
+  \[
+    \begin{pmatrix} -\kappa_1 & -\kappa_2 \\ -\kappa_0 & \kappa_0 + \kappa_2 \end{pmatrix}
+    \begin{pmatrix} \rho_0 - \rho_2 \\ \rho_0 - \rho_1 \end{pmatrix} = 0,
+    \qquad
+    \det = -(\kappa_0\kappa_1 + \kappa_0\kappa_2 + \kappa_1\kappa_2) = -c\,\kappa_0\kappa_1\kappa_2.
+  \]
+  Consequently, the six-triangle cell problem has a one-dimensional quotient (realized by the dilogarithm $3$-form of~\cite{LNQ09}) at every point of $W \cap (\C^*)^6$ if and only if $c = 0$, and only trivial solutions if $c \neq 0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $u, v, w \in \ker ds$ be three tangent differences such that no allowed $2$-face (resp.\ triangle) meets all three supports.
+Differentiating~\eqref{eq:ob-2} along $u$ and evaluating on $(v, w)$ kills every supported summand of $d\omega_2$, leaving $H(u,v)\gamma(w) - H(u,w)\gamma(v) = 0$; cycling $(u,v,w)$ yields the necessary obstruction
+\begin{equation}\label{eq:triple-test}
+  H(u,v)\gamma(w) = H(u,w)\gamma(v) = H(v,w)\gamma(u).
+\end{equation}
+For~\textup{(i)}, for the three antipodal pairs $A = 07, B = 16, C = 25$, take $u = e_0 - e_1$, $v = e_7 - e_5$, $w = e_2 - e_6$.
+In each coordinate direction, two of the supports are fixed on opposite sides, so no $2$-face meets all three.
+The mixed Hessian entries are $\kappa_A, \kappa_B, -\kappa_C$, so~\eqref{eq:triple-test} gives
+\[
+  \kappa_A(\rho_C - \rho_B) = \kappa_B(\rho_A - \rho_C) = \kappa_C(\rho_B - \rho_A).
+\]
+By cube relabelling, the same relation holds for every triple of the four antipodal pairs.
+If any two $\rho_P$ agree, all four agree (trivial).
+Otherwise, summing the three differences forces $\kappa_A^{-1} + \kappa_B^{-1} + \kappa_C^{-1} = 0$ for every triple, hence all four $\kappa_P$ are equal and $3\kappa_A^{-1} = 0$, impossible in characteristic $0$.
+
+For~\textup{(ii)}, flipping the third coordinate bit gives $u = e_3 - e_5$, $v = e_4 - e_1$, $w = e_6 - e_2$ in slots $1,\dots,6$ (using pairs $16, 25, 34$, relabelled $0, 1, 2$).
+Equation~\eqref{eq:triple-test} yields the displayed $2\times 2$ linear system with determinant $-c\,\kappa_0\kappa_1\kappa_2$.
+Since $\kappa_1 \neq 0$, its rank is $2$ when $c \neq 0$ (no nontrivial classes) and $1$ when $c = 0$ (at most a one-dimensional quotient).
+When $c = 0$, rescaling one endpoint of each pair transforms $R$ to $X_1 X_6 - X_2 X_5 + X_3 X_4$, where the dilogarithm block in Theorem~\ref{thm:kp-4cube} has nonzero ambient curl and realizes the unique cell class everywhere on the torus.
+\end{proof}
+
+% ==============================================================================
+\section{Main rigidity and uniqueness theorems for BKP and KP}\label{sec:bkp-kp}
+
+\begin{theorem}[BKP/Miwa eight-point corner rigidity (paper proof)]\label{thm:bkp-nogo}
+Let $V^\circ \subset \C^{16}$ be the smooth $11$-dimensional main chart of the four-cube BKP variety (or any consistent system whose eight faces carry Miwa-type quadrics $\sum_P c_P X_v X_{\bar v} = c$ with $c_P \neq 0$, possibly face-dependent, at a torus point $x^* \in V^\circ \cap (\C^*)^{16}$ where all sixteen star charts exist).
+Then every holomorphic eight-point $3$-form $L = (L_f)$ satisfying the sixteen corner equations on $V^\circ$ near $x^*$ has the trivial form
+\[
+  L_f = (d_h m)_f + b_f + R_f, \qquad R_f \in (Q_f)^2,
+\]
+with $m$ a holomorphic $2$-cochain of $2$-face functions and $b_f \in \C$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:bkp-sep}, each face satisfies $p_{f,v} \in P_v$, and $\iota_{W_f}^*(\sum_v p_{f,v}\,dX_v) = d(L_f|_{W_f})$ is closed on $W_f$.
+By Proposition~\ref{prop:universal-ob} and Theorem~\ref{thm:miwa-oct}\textup{(i)}, $p_{f,v} = \partial_v M_f$ for a holomorphic $2$-face sum $M_f$ on a polydisc.
+Setting $c_f := (L_f - M_f)(x^*|_f)$, the difference $L_f - M_f - c_f$ vanishes on the connected hypersurface germ $W_f$ and has all ambient first derivatives zero along $W_f$; in local transverse coordinates $(Q_f, t')$, Taylor division gives $L_f - M_f - c_f = g_f Q_f^2$ holomorphically.
+By Lemma~\ref{lem:bkp-sep}, at every vertex $v$ the signed sum of $\partial_v M_f$ vanishes identically in the $11$ free star variables, so the ambient sum $\sum_f \varepsilon_f M_f$ has zero gradient and is constant.
+Proposition~\ref{prop:stencil} then gives $M = d_h m + \mathrm{const}$.
+\end{proof}
+
+\begin{theorem}[Strictly three-dimensional planar-EL rigidity (paper proof)]\label{thm:planar-el-3d}
+Let $R(X) = 0$ be any Miwa-type cube quadric (in particular discrete BKP) admitting a constant regular solution $x^* \equiv b \in \C^*$ ($b^2 \sum_P c_P = c$).
+Let $L(X_0,\dots,X_7)$ be a holomorphic autonomous eight-point density near $(b,\dots,b)$ whose $27$-point planar $3$D Euler--Lagrange equation $E_L(x) = \sum_{s \in \{0,1\}^3} (\partial_{X_s} L)(x|_{C_{-s}}) = 0$ vanishes identically on the local $19$-dimensional $3$D solution germ $V_{\mathrm{3D}} \subset \C^{27}$.
+Then near $(b,\dots,b)$,
+\[
+  L = \Delta_1 A + \Delta_2 B + \Delta_3 C + \mathrm{const} + g \cdot R^2
+\]
+for holomorphic $2$-face functions $A, B, C$ (where $\Delta_k = T_k - 1$) and holomorphic $g$.
+\end{theorem}
+\begin{proof}
+At the constant solution $x^* \equiv b$, all eight cubes share the same ordered base tuple $(b,\dots,b)$, so Lemma~\ref{lem:planar-el-sep} gives $p_s = (\partial_{X_s} L)|_W \in P_s$ for all eight vertices $s \in \{0,1\}^3$ of the single density $L$.
+By Proposition~\ref{prop:universal-ob}, Theorem~\ref{thm:miwa-oct}\textup{(i)}, and transverse Taylor division, $L = M + \mathrm{const} + g R^2$ for a holomorphic $2$-face sum $M$ and holomorphic $g$.
+Since the derivative of $g R^2$ vanishes on $V_{\mathrm{3D}}$ and every $2$-face through $(0,0,0)$ consists solely of non-corner vertices, $E_M = 0$ holds identically off-shell in the $19$ free coordinates.
+
+Expand $M$ in deviations from $b$ and group nonconstant monomials by translation of their exponent pattern inside $\{0,1\}^3$.
+For each orbit with base pattern $\mu$ (shifted to touch all three lower $2$-faces) and translates $T^a \mu$ having coefficients $b_a$, any vertex $v$ with exponent $m_v > 0$ in $\mu$ produces the monomial $T^{-v}(\partial_v \mu)/m_v$ in $E_M$ with coefficient $m_v \sum_a b_a$ (since a finite nonempty support has no nonzero translation stabilizer, no other orbit contributes).
+Thus $\sum_a b_a = 0$ in every orbit.
+Writing $\sum_a b_a T^a \mu = \sum_a b_a (T^a \mu - \mu)$ and telescoping each difference along at most three coordinate steps of zero pattern width puts every lower term on the corresponding lower $2$-face, preserving the absolute monomial norm on a smaller equal-radius polydisc and giving convergent $2$-face functions $A, B, C$ with $M - M(b,\dots,b) = \Delta_1 A + \Delta_2 B + \Delta_3 C$.
+\end{proof}
+
+\begin{theorem}[Four-cube KP uniqueness (paper proof)]\label{thm:kp-4cube}
+Let $V_{\mathrm{KP}} \subset \C^{14}$ be the $9$-dimensional four-cube homogeneous Hirota--Miwa variety on the $14$ active vertices of weights $1,2,3$, with face equations $Q_f = X_1 X_6 - X_2 X_5 + X_3 X_4 = 0$ on active face slots $(i,j,k,ij,ik,jk)$ (plus the fixed direction on upper faces).
+Near every torus point $x^* \in V_{\mathrm{KP}} \cap (\C^*)^{14}$, every holomorphic eight-face six-point $3$-form $L = (L_f)$ satisfying the $14$ active ambient corner equations on $V_{\mathrm{KP}}$ has the form
+\[
+  L_f = \lambda\, L^0_f + (d_h m)_f + b_f + R_f, \qquad R_f \in (Q_f)^2,
+\]
+with a unique global constant $\lambda \in \C$, constants $b_f \in \C$, and a holomorphic $2$-cochain $m$ supported on jointly active $2$-face variables, where $L^0_f$ is the ordered dilogarithm block of~\cite[(2.5)]{LNQ09}:
+\[
+  L^0 = (u_k + u_{ij} - u_j - u_{ik})(u_j - u_i)
+        - \operatorname{Li}_2\!\big(\exp(u_k + u_{ij} - u_j - u_{ik})\big),
+  \qquad u_v = \log x_v,
+\]
+using a common local logarithm $u_v$ for each global active variable and the local dilogarithm branch with derivative $-\log(1-z)/z$ matching $\log(1-z) = u_i + u_{jk} - u_j - u_{ik}$ on shell.
+\end{theorem}
+\begin{proof}
+\textbf{Step 1 (Star charts and separation).}
+At the weight-$2$ vertex $x_{12}$, the nine vertices $\{x_1, x_2, x_{12}, x_{13}, x_{14}, x_{23}, x_{24}, x_{123}, x_{124}\}$ form a local chart on $V_{\mathrm{KP}} \cap (\C^*)^{14}$: the four incident equations solve for
+\[
+  (x_3, x_4, x_{134}, x_{234})
+  = \frac{1}{x_{12}}\big(x_2 x_{13} - x_1 x_{23},\ x_2 x_{14} - x_1 x_{24},\
+                         x_{13} x_{124} - x_{14} x_{123},\ x_{23} x_{124} - x_{24} x_{123}\big),
+\]
+a fifth equation $x_1 x_{34} = x_3 x_{14} - x_4 x_{13}$ gives $x_{34} = (x_{13}x_{24} - x_{14}x_{23})/x_{12}$ after canceling $x_1$ on the torus, and direct substitution verifies the remaining three equations identically.
+Eliminating the four antipodes of $x_{12}$ leaves the four incident faces supported (besides $x_{12}$) on the variable sets:
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Face $(1,1)$ & Face $(2,1)$ & Face $(3,0)$ & Face $(4,0)$ \\
+\midrule
+$\{13, 14, 123, 124\}$ & $\{23, 24, 123, 124\}$ & $\{1, 2, 14, 24\}$ & $\{1, 2, 13, 23\}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Applying the five mixed partial derivative operators
+\[
+  \partial_{13}\partial_{14},\quad \partial_{13}\partial_{124},\quad
+  \partial_{14}\partial_{123},\quad \partial_{13}\partial_{123},\quad
+  \partial_{14}\partial_{124}
+\]
+to the corner equation at $x_{12}$ annihilates the other three faces and forces
+\[
+  p_{(1,1),x_{12}} = A(x_{12}, x_{123}, x_{124}) + B(x_{12}, x_{13}) + C(x_{12}, x_{14}),
+\]
+where each two-site term lies in a containing triangle of the six-triangle stencil.
+The analogous pairs give the same triangle-additive conclusion for the other three incident faces (paired group $\{123,124\}$ on upper faces, $\{1,2\}$ on lower faces).
+At the weight-$1$ vertex $x_1$ (and by global complementation at weight-$3$), solving $x_{ab} = (x_a x_{1b} - x_b x_{1a})/x_1$ ($2 \le a < b \le 4$) and the two upper equations with $x_{12}$ gives a smooth $9$-variable chart; the four mixed partials $\partial_3\partial_4, \partial_3\partial_{14}, \partial_{13}\partial_4, \partial_{13}\partial_{14}$ force $p_{(2,0),x_1} = A(x_1,x_3,x_{13}) + B(x_1,x_4,x_{14})$ (and symmetrically on $(3,0), (4,0)$).
+Triangular minors give the analogous charts at all $14$ active centers.
+
+\textbf{Step 2 (Cell uniqueness and curl gluing).}
+On each face $f$, differentiating $L^0_f$ before restriction in local log coordinates $(a,b,c,d,e,h) = (u_i,u_j,u_k,u_{ij},u_{ik},u_{jk})$ gives $d(L^0_f)|_{W_f} = r\,d(b-a) + (h-e)\,dr$ ($r = c+d-b-e$), whose extended log-gradient is
+\[
+  q^0 = (b - c - d + e,\ c + d - b - h,\ h - e,\ h - e,\ e - h,\ 0),
+\]
+with nonzero curl $\partial_c q^0_a - \partial_a q^0_c = -1$.
+By Theorem~\ref{thm:miwa-oct}\textup{(ii)}, $q_f := (x_v p_{f,v}) = \lambda_f q_f^0 + \nabla_u M_f$ for unique scalars $\lambda_f \in \C$ and six-triangle sums $M_f$.
+The signed sum of the eight embedded $6\times 6$ coefficient matrices of $q^0$ (padded by zeros in inactive slots) vanishes identically on the four-cube, so $\lambda_0 = \dots = \lambda_7 = 1$ solves all $14$ corner equations.
+Because each restricted derivative excludes its antipode, the extended signed log-corner equations hold as ambient identities in the free star variables; taking the antisymmetric log-derivative $\partial_{u_w}(\text{corner}_v) - \partial_{u_v}(\text{corner}_w)$ eliminates every symmetric Hessian $\Hess(M_f)$ identically and yields at the seven decimal bitmask pairs $(2,4), (2,8), (4,8), (6,10), (6,12), (10,12), (3,5)$ the equations
+\begin{align*}
+  -\lambda_0+\lambda_6 &= 0, & \lambda_0-\lambda_4 &= 0, & -\lambda_0+\lambda_2 &= 0, &
+  \lambda_0-\lambda_3 &= 0, \\
+  -\lambda_0+\lambda_5 &= 0, & \lambda_0-\lambda_7 &= 0, & \lambda_1-\lambda_6 &= 0,
+\end{align*}
+forcing $\lambda_0 = \lambda_1 = \dots = \lambda_7 =: \lambda$.
+Subtracting $\lambda L^0$ leaves $L_f - \lambda L^0_f - M_f - b_f \in (Q_f)^2$ by transverse division and $\sum_f \varepsilon_f M_f \equiv \mathrm{const}$ off-shell.
+Pairing each nonconstant monomial's signed coefficients with one fixed eligible face (any two eligible faces intersect in a $2$-face containing the support) gives a convergent $2$-face primitive $m$ supported solely on jointly active variables.
+\end{proof}
+
+% ==============================================================================
+\section{Closure-only rigidity for lattice BKP}\label{sec:conjh}
+
+We now drop all Euler--Lagrange equations and assume only on-shell closure on $V^\circ_{\mathrm{BKP}}$.
+Note that if one face takes the constant value $1$ and the other seven take $0$, the signed sum is $\pm 1$ while $(d_h m)_f$ has signed sum $0$; thus exactness for constant closure $C$ holds modulo constants $(b_f)$ with $\sum_f \varepsilon_f b_f = C$ (and literally when $C = 0$, since a closed constant cochain is a cellular coboundary).
+
+\begin{definition}[Eight-web symbol complex, dual module, and obstruction ideal]\label{def:dual-web}
+At a regular point $a \in V^\circ_{\mathrm{BKP}}$, set $S = \Sym(T_a^* V)$ and $R = \Sym(T_a V)$, paired degreewise by apolarity $\langle y^\alpha, z^\beta \rangle = \alpha!\,\delta_{\alpha\beta}$.
+For each $3$-face $f$, let $F_f = \pi_f^* T^* W_f \subset T_a^* V$ ($\dim F_f = 7$) and $I_f = (F_f^\perp) \subset R$ ($4$ linear forms); for each $2$-face $\sigma = f \cap g$, let $F_\sigma \subset T_a^* V$ be the span of its four coordinate covectors ($\dim F_\sigma = 4$, and $F_f \cap F_g = F_\sigma$ in a common star chart, so $I_\sigma = I_f + I_g$ has $7$ independent linear generators); and for each opposite pair $l \in \{1,2,3,4\}$ ($f_- = 2(l-1)$, $f_+ = f_- + 1$), $F_{f_-} + F_{f_+} = T_a^* V$ gives $\dim(F_{f_-} \cap F_{f_+}) = 3$, so $J_l := I_{f_-} + I_{f_+}$ has $8$ independent linear generators.
+In each degree $d \ge 0$, the primal symbol complex is
+\begin{align*}
+  &\bigoplus_{\sigma} \Sym^d F_\sigma
+  \xrightarrow{\ \partial^{\mathrm{sym}}_d\ } \bigoplus_{f=0}^7 \Sym^d F_f
+  \xrightarrow{\ s_d\ } \Sym^d T_a^* V, \\
+  &B_d := \im \partial^{\mathrm{sym}}_d,\qquad Z_d := \ker s_d,\qquad M_d := Z_d / B_d.
+\end{align*}
+Define the \emph{obstruction ideal} $I_{\mathrm{obs}} := \bigcap_{f=0}^7 I_f \subset R$, the \emph{opposite-face module} $O^\vee := \bigoplus_{l=1}^4 R/J_l$, and the \emph{dual symbol module}
+\[
+  M^\vee := H^1\!\Big(R \xrightarrow{\ \alpha\ } \bigoplus_{f=0}^7 R/I_f
+                        \xrightarrow{\ \beta\ } \bigoplus_{\sigma} R/I_\sigma\Big)
+          = K/T,
+\]
+where $\alpha(D)_f = \varepsilon_f D \bmod I_f$, $\beta(q)_\sigma = \sum_{f \supset \sigma} e_{f\sigma} q_f \bmod I_\sigma$, $K \subset R^8$ is the preimage of $\ker\beta$, and $T = R\varepsilon + \bigoplus_f I_f e_f$ (so $Z^\vee = R^8/T$ and $B^\vee = R^8/K$).
+Placing the same polynomial in $\Sym^d(F_{f_-}\cap F_{f_+})$ on both opposite faces (using $\varepsilon_{f_+} = -\varepsilon_{f_-}$) gives $O_d \hookrightarrow Z_d \to M_d$, whose degreewise dual is $\phi : M^\vee \to O^\vee$, $(q_f) \mapsto (q_{f_-} + q_{f_+} \bmod J_l)_{l=1}^4$.
+\end{definition}
+
+\begin{theorem}[Local analytic closure-only rigidity \textup{(paper proof, computation)}]\label{thm:conjh}
+There exists a nonempty Zariski-open neighbourhood $U_{\mathrm{cl}} \subset V^\circ_{\mathrm{BKP}}$ containing the rational point $a^*$ with star coordinates $(1,2,3,5,7,11,13,17,19,23,29)$ in increasing decimal mask order ($0,1,2,3,4,5,6,8,9,10,12$) and dependent values $(28,74,112,147,139)$ at masks $7,11,13,14,15$, such that near every $a \in U_{\mathrm{cl}}$, every holomorphic eight-point $3$-form $\ell = (\ell_f)_{f=0}^7$ on $(W_f, a_f)$ satisfying on-shell closure
+\[
+  \sum_{f=0}^7 \varepsilon_f \ell_f(\pi_f(z)) \equiv C \in \C
+\]
+is locally exact modulo constants: there exist constants $b_f \in \C$ with $\sum_{f=0}^7 \varepsilon_f b_f = C$ and a holomorphic $2$-face cochain $m = (m_\sigma)$ such that $\ell_f = b_f + (d_h m)_f|_{W_f}$ for all $f = 0,\dots,7$.
+When $C = 0$, $\ell = (d_h m)|_W$ literally, so $H^3((A^\bullet/I^\bullet)_a) = 0$ at every germ $a \in U_{\mathrm{cl}}$.
+\end{theorem}
+
+\begin{proof}
+We divide the proof into five steps, using the centered seven-coordinate chart (omitting local top) on each face.
+
+\textbf{Step 1 (Tor-independence and strict $R$-linearity of $\phi \circ \delta_1^\vee$).}
+Expand the centered face chart as $\pi_f(z) = L_f(z) + q_f(z) + O(z^3)$.
+For a symbol cocycle $h \in Z_d$, the degree-$(d+1)$ closure obstruction is the image of $\sum_f \varepsilon_f \sum_i (\partial_i h_f)(L_f)\,q_{f,i}$ in $\mathrm{Obs}_{d+1} := \Sym^{d+1}(T_a^* V) / \sum_h \Sym^{d+1}(F_h)$.
+Realizing any $h \in B_d$ by a homogeneous $2$-face cochain and taking its actual nonlinear coboundary shows that $B_d$ maps to zero, so this descends to $\delta_1 : M_d \to \mathrm{Obs}_{d+1}$.
+On an opposite pair $l$, let $u_{l,1}, u_{l,2}, u_{l,3}$ be a basis of $U_l = F_{f_-} \cap F_{f_+}$ with $u_{l,k} = c_{-,k}^T L_{f_-} = c_{+,k}^T L_{f_+}$, dual lifts $w_{l,k} \in T_a V$ ($u_{l,i}(w_{l,k}) = \delta_{ik}$), and $\Delta_{l,k}(z) := c_{-,k}^T q_{f_-}(z) - c_{+,k}^T q_{f_+}(z) \in \Sym^2(T_a^* V)$.
+By apolarity, $\mathrm{Obs}_{d+1}^\vee = (I_{\mathrm{obs}})_{d+1}$ and the projected transpose is
+\[
+  (\phi \circ \delta_1^\vee)(H)_l
+  = \varepsilon_{f_-} \sum_{k=1}^3 w_{l,k}(y)\,\big(\Delta_{l,k}(\partial_y) H\big) \pmod{J_l},
+  \qquad H \in (I_{\mathrm{obs}})_{d+1}.
+\]
+Extending the $8$ independent linear generators of $J_l = I_{f_-} + I_{f_+}$ to coordinates on $T_a V$, a monomial in $I_{f_-} \cap I_{f_+}$ is divisible by a variable from each set, so $I_{f_-} \cap I_{f_+} = I_{f_-} \cdot I_{f_+} \subset J_l^2$, and hence $I_{\mathrm{obs}} \subset J_l^2$ for all $l = 1,\dots,4$.
+For any $H \in I_{\mathrm{obs}}$ and $g \in R$, both $H$ and every $\partial_{y_i} H$ vanish modulo $J_l$, so by Leibniz's rule $\Delta_{l,k}(\partial_y)(g H) \equiv g\,\Delta_{l,k}(\partial_y) H \pmod{J_l}$.
+Thus the projected transpose $\phi \circ \delta_1^\vee : I_{\mathrm{obs}} \to O^\vee$ is strictly $R$-linear of degree $-1$.
+
+\textbf{Step 2 (Exact-$\Q$ module structure and degree-$4$ surjectivity at $a^*$, computation).}
+Over $\Q$ at $a^*$, let $N \subset R^8$ be the preimage in $K$ of $\ker\phi$, and let $P, D \subset R^4$ be the preimages of $\im\phi$ and $\im(\phi \circ \delta_1^\vee)$ (both containing $J = \bigoplus_l J_l e_l$).
+Standard-basis Hilbert-series computations in the ordinary homogeneous grading yield the ambient quotients:
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Ambient quotient & Denominator & Numerator coefficients (from degree $0$) \\
+\midrule
+$R^8/T$ & $(1-t)^4$ & $7, 17, 20, -4, -37, 29, -10, 2$ \\
+$R^8/N$ & $(1-t)^4$ & $7, 17, 20, -6, -29, 17, -2$ \\
+$R^8/K$ & $(1-t)^4$ & $7, 17, 20, -22, -1, 5, -2$ \\
+$R^4/P$ & $1-t$     & $4, 8, 12$ \\
+$R^4/D$ & $1-t$     & $4, 8, 12, 5, -5$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+with $D \subset P$.
+Subtracting numerators gives $H_{\ker\phi}(t) = 2t^3$ and $H_{P/D}(t) = 5t^3$, together with $\dim_{\Q} Z_5 = [t^5] H_{R^8/T}(t) = 1228$, $\dim_{\Q}(R/I_{\mathrm{obs}})_5 = 8\binom{11}{5} - 1228 = 2468$, and $\dim_{\Q}(I_{\mathrm{obs}})_5 = \binom{15}{5} - 2468 = 535$.
+Independently, $P$ is minimally generated by the $32$ linear generators of $J$ and $16$ cubics $g_1,\dots,g_{16}$, and all $11 \times 16 = 176$ degree-$4$ products $y_i g_k$ reduce to zero modulo $\mathrm{std}(D)$ over $\Q$.
+Hence $D_d = P_d$ and $(D/J)_d = (P/J)_d = \im\phi_d \cong M_d^\vee$ for all $d \ge 4$ (since $\ker\phi_d = 0$ for $d \ge 4$), proving $\delta_1 : M_d \to \mathrm{Obs}_{d+1}$ is injective for all $d \ge 4$ at $a^*$.
+
+\textbf{Step 3 (Exact-$\Q$ fifth-order jet rank bounds at $a^*$, computation).}
+Let $A_{\mathrm{all}}$ be the $4367 \times 6328$ linear map of the positive-degree closure system through order $5$ ($K_5 := \ker A_{\mathrm{all}}$), let $\mathrm{pr}_4 : K_5 \to J_4$ be the truncation to order $4$, and let $N_4 \subseteq \mathrm{pr}_4(K_5)$ be the image of actual nonlinear polynomial $2$-face coboundaries through order $4$.
+On unknowns of degree $5$ alone, only linear chart parts enter degree $5$, so $\ker(\mathrm{pr}_4|_{K_5}) = Z_5$ ($\dim_{\Q} Z_5 = 1228$).
+All chart denominators are units modulo $p = 2147483629$, and exact modular rank lower bounds give $\rank_{\Q} A_{\mathrm{all}} \ge 3828$ and $\dim_{\Q} N_4 \ge 1272$.
+Therefore
+\[
+  1272 \le \dim_{\Q} N_4 \le \dim_{\Q} \mathrm{pr}_4(K_5)
+  = 6328 - \rank_{\Q} A_{\mathrm{all}} - 1228 \le 1272,
+\]
+proving $E_{\mathrm{cl}}(5,4) := \dim(\mathrm{pr}_4(K_5)/N_4) = 0$ over $\Q$ and $\C$.
+
+\textbf{Step 4 (Zariski-openness on one neighbourhood $U_{\mathrm{cl}} \ni a^*$ and formal induction).}
+Let $B_d^{\mathrm{amb}}$ be the image of degree-$d$ $2$-face polynomials in the eight unrestricted face spaces; for $d > 0$, Proposition~\ref{prop:stencil} gives $\beta_d := \dim B_d^{\mathrm{amb}} = 24\binom{d+3}{3} - 32(d+1) + 16$.
+At $a^*$, $\dim B_3 = 368 = \beta_3$.
+Imposing $\dim B_3 = \beta_3$ forces $\dim B_d = \beta_d$ for all $d \ge 3$: if a degree $d > 3$ ambient boundary vanishes on all face hyperplanes, differentiating along any common vector of $T_a V$ preserves this property, so by induction every component is a multiple of the $d$-th power of its face normal, whose antipodal monomials cannot occur in a $2$-face sum.
+
+For each opposite pair $l$ and each of the six transverse faces $g$, differentiating $Q_g = 0$ shows
+\[
+  u_{lg} := \sum_{v \in g \cap f_-} (\partial_v Q_g)(a)\,dx_v|_{T_a V}
+          = -\sum_{v \in g \cap f_+} (\partial_v Q_g)(a)\,dx_v|_{T_a V} \in U_l,
+\]
+whose $d$-th power placed on $(f_-, f_+)$ lies in $B_d$ via the two squares $g \cap f_\pm$.
+Projecting the six $u_{lg}$ onto star masks $(0,2,4)$, $(0,1,4)$, $(0,1,2)$, $(0,1,2)$ for $l = 1,2,3,4$ gives $6\times 6$ quadratic determinants with nonzero residues $22705, 18074, 25766, 3962 \pmod{32003}$ at $a^*$ (computation).
+Where these four minors remain nonzero, the ideal $I(l) \subset R/J_l$ of the six projective points has $I(l)_2 = 0$, quotient dimension $6$ for all $d \ge 2$, and is generated by its $4$ cubics (by reducing modulo a linear form nonzero at all six points and inducting).
+Apolarity gives $\im\phi \subseteq \bigoplus_l I(l)$; imposing $\rank[B,O]_3 \ge 384$ (attained at $a^*$) forces $\rank \phi_3 = 16$, hence $\im\phi = \bigoplus_l I(l)$ in every degree.
+
+For $d \ge 4$, $\dim Z_d \ge \beta_d + 4\binom{d+2}{2} - 24 = \dim Z_d(a^*)$.
+On a fixed minor chart for the presented cokernel $R^8/T$, computing a homogeneous Gr\"obner basis over the function field of each irreducible stratum and recursing by Noetherian induction shows that only finitely many entire Hilbert functions occur across $V^\circ_{\mathrm{BKP}}$; imposing finitely many upper-semicontinuous fiber-dimension bounds (all satisfied at $a^*$) forces $\dim Z_d = \dim Z_d(a^*)$ and $\ker\phi_d = 0$ for all $d \ge 4$, and constant $\dim(I_{\mathrm{obs}})_5 = 535$.
+Imposing $\rank(\phi\circ\delta_1^\vee)_4 \ge 36$, $\rank A_{\mathrm{all}} \ge 3828$, and $\dim N_4 \ge 1272$ defines a single nonempty Zariski-open neighbourhood $U_{\mathrm{cl}} \ni a^*$.
+
+Subtracting face constants $b_f = \ell_f(a_f)$, $E_{\mathrm{cl}}(5,4) = 0$ allows us to subtract the actual nonlinear coboundary of a polynomial $2$-face primitive realizing the $4$-jet.
+Inductively, at each next leading degree $d \ge 5$, the degree-$(d+1)$ closure equation kills $\delta_1([\ell^{(d)}])$, so injectivity of $\delta_1$ yields a homogeneous centered $2$-face cochain of degree $d$ whose actual coboundary raises the leading order to $\ge d+1$.
+Since centered substitution never lowers order, this builds a compatible formal primitive $m$ with $\ell_f = b_f + (d_h m)_f|_{W_f}$.
+
+\textbf{Step 5 (Local analytic convergence).}
+Let $M = d_h m$ in the ambient face variables and parametrize $V^\circ$ holomorphically by $X(z)$ centered at $a \in U_{\mathrm{cl}}$, so $G_f(z) = M_f(X_f(z)) = \ell_f(X_f(z)) - b_f$ is convergent.
+Let $Y(z)$ be the finite vector of ambient derivatives of the eight $M_f$ through order $2$ evaluated at $X_f(z)$.
+The tuple $P = (P_f)$ of order-$3$ Taylor tensors
+\[
+  P_f(z; h_f) = \sum_{|\alpha|=3} \frac{(\partial^\alpha M_f)(X_f(z))}{\alpha!}\, h_f^\alpha
+\]
+lies in the coupled ambient space $B_3^{\mathrm{amb}}$ with formal coefficients (since both expansions of each $m_\sigma$ are centered at the same $X_\sigma(z)$).
+The degree-$3$ part in $u$ of $G_f(z+u)$ equals $P_f(z; dX_f(z) u)$ plus a holomorphic linear combination of $Y(z)$.
+Because $B_3^{\mathrm{amb}} \to \bigoplus_f \Sym^3(F_f)$ is injective (rank $368$) at $z = 0$, a nonzero minor supplies a holomorphic left inverse expressing all third derivatives along the chart as holomorphic affine-linear functions of $Y(z)$, yielding a complete first-order linear system $\partial_i Y = A_i(z) Y + b_i(z)$ with holomorphic coefficients.
+
+Solving the radial ODE $\frac{dU}{dt} = \sum_i z_i (A_i(tz) U + b_i(tz))$, $U(0,z) = Y(0)$, by Picard iteration gives a bounded-coefficient estimate $C^n/n!$ converging uniformly up to $t = 1$ on a smaller polydisc; because of the factor $z_i$, the Taylor coefficients of $U(t,z)$ in total $z$-degree are uniquely determined recursively and agree with $Y(tz)$, so $Y(z) = U(1,z)$ converges.
+Each ambient derivative $\partial_v M_f$ is independent of its face antipode, and the seven remaining face coordinates form a submersion of $V^\circ$; composing with a local holomorphic section shows every $\partial_v M_f$ converges.
+Radial integration yields convergent $M_f$ with $\sum_f \varepsilon_f M_f \equiv 0$ off-shell, and Proposition~\ref{prop:stencil} produces a convergent $2$-face primitive $m$.
+\end{proof}
+
+\begin{remark}[Constant-point behaviour (computation)]
+At the special constant point $\tau_v \equiv 1$, the same exact-$\Q$ computation gives $\dim(P/D)_d = 6$ for all $d \ge 4$ (so $\ker\delta_1$ has dimension at least $6$ in each degree $d \ge 4$); thus first-prolongation injectivity fails at $\tau_v \equiv 1$, making a generic point such as $a^*$ essential for Step~2.
+\end{remark}
+
+% ==============================================================================
+\section{Variational classification across consistent cube families}\label{sec:census}
+
+Write $[P] \in \{0,1\}$ for the indicator of a condition $P$.
+
+\begin{theorem}[Variational classification for corner equations (paper proof)]\label{thm:cube-census}
+For the sixteen ambient corner equations on the indicated regular local solution germs of the five consistent cube families of Section~\ref{sec:setup}, no family admits a holomorphic eight-point Lagrangian $3$-form with nonzero normalized on-shell cohomology class $\Phi(L) \in H^3(A^\bullet/I^\bullet)$. Specifically:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item \emph{Miwa-type quadrics} ($M_r$, $r \neq 0$): $\mathrm{Sol}/\mathrm{Triv} = 0$ near every torus point of the main chart $V^\circ$ where all sixteen star charts exist.
+  \item \emph{Schwarzian BKP} (untwisted, and level-twisted away from poles): $\mathrm{Sol}/\mathrm{Triv} = 0$ on a nonempty Zariski-open subset of the regular $11$-dimensional main component.
+  \item \emph{Edge quadrics} ($E(1,r,0)$ for every $r \neq 0$, and $E(1,-1,1)$): at every regular cell point, the cell problem has a one-dimensional quotient, but four-cube gluing forces $\mathrm{Sol}/\mathrm{Triv} = 0$ at \emph{every} regular point of $V^\circ$.
+  \item \emph{Rank-one linear rules} ($\ell_{p,q,r}$, $pqr \neq 0$, and essential affine translates $\ell_{p,q,r} + c$): near every solution of $V$,
+  \begin{align*}
+    \dim(\mathrm{Sol}/\mathrm{Triv}) &= N(p,q,r) \\
+    &:= [p+q=0] + [q+r=0] + [p+r=0 \wedge (p=q \vee q=r)]
+  \end{align*}
+  and $N(p,q,r) = 24 - \rank Z(p,q,r)$.
+  Every solution lies in $\mathrm{Mult}$ ($\mathrm{Sol} = \mathrm{Mult}$) and has a multiplier representative $L_f = g_f Q_f$ modulo $\mathrm{Triv}$, with $g_f$ linear in centered variables.
+  \item \emph{Quartic binomials} ($B_A(\kappa)$, $\kappa \neq 0$): near every torus solution, $\dim(\mathrm{Sol}/\mathrm{Triv}) = 2$ for the six mixed subsets $A$ and $0$ for $B_{1237}$; every class lies in $\mathrm{Mult}$ and is represented modulo $\mathrm{Triv}$ by a logarithmic multiplier.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~\textup{(i)} is Theorem~\ref{thm:bkp-nogo}. We prove parts~\textup{(ii)}--\textup{(v)} in turn.
+
+\textbf{Part \textup{(ii)} (Schwarzian BKP).}
+Near the point $(1,1,3,2,3,2,4,4)$, where both ordered quadruples $(X_1,X_3,X_2,X_7)$ and $(X_0,X_5,X_4,X_6)$ equal $(1,2,3,4)$, the cleared equation differs by a local unit from
+\[
+  \log\operatorname{cr}(X_1,X_3,X_2,X_7) - \log\operatorname{cr}(X_0,X_5,X_4,X_6) = 0.
+\]
+On $(1,2,3,4)$, the log-cross-ratio gradient is $(-2/3, 2, -2, 2/3)$ and the normalized off-diagonal Hessian entries on consecutive cyclic edges are $(-3, 1, -3, 1)/4$ (and their negatives on the second quadruple).
+Applying the triple test~\eqref{eq:triple-test} with $u = e_0 - e_1$, $v = e_7 - e_5$, and $w = e_2 - e_6$ gives entries $(-1, 1/4, -3/4)$; since $-1 + 4 \neq -4/3$, the common value vanishes and $\rho_{07} = \rho_{16} = \rho_{25}$.
+Swapping directions $2$ and $3$ ($v = e_7 - e_4$, $w = e_3 - e_6$) gives $H(u,v) = -1/4$ and $H(u,w) = 1$, forcing $\rho_{34}$ equal as well.
+Thus $\rank\Ob(H) = 3$ on a nonempty Zariski-open subset of the irreducible cell hypersurface.
+Since generic four-dimensional consistency yields an irreducible $11$-dimensional graph with dominant face projections and all sixteen star charts on its regular locus, intersecting the eight preimages of the good cell locus gives a nonempty Zariski-open subset of $V^\circ_{\mathrm{sBKP}}$ where Lemma~\ref{lem:bkp-sep} and Proposition~\ref{prop:universal-ob} force $\mathrm{Sol}/\mathrm{Triv} = 0$.
+
+\textbf{Part \textup{(iii)} (Edge quadrics).}
+Write $R = AD - BC$ with $A = X_0 + r X_2 + c_*$, $B = X_1 + r X_4 + c_*$, $C = X_3 + r X_6 + c_*$, $D = X_5 + r X_7 + c_*$, where $c_* = 0$ for $E(1,r,0)$ and $(r, c_*) = (-1, 1)$ for $E(1,-1,1)$.
+At any regular point, $k := AD = BC \neq 0$, and in normalized coordinates (grouping sums $a,b,c,d$) the equation is $s + (ad - bc)/k = 0$.
+Applying~\eqref{eq:triple-test} with $v = e_1 - e_0$ and the two pairs $(u,w) = (e_4 - e_7, e_6 - e_3)$ and $(e_2 - e_6, e_7 - e_5)$ (for each, no $2$-face meets all three supports, $k H(u,v) = 1$, and $H(u,w) = 0$) forces $\rho_{16} = \rho_{34}$ and $\rho_{07} = \rho_{25}$, leaving a unique line $\rho = (-1,1,-1,1)$ in pair order $(07,16,25,34)$, i.e.\ local slot signs $(-,+,-,+,+,-,+,-)$.
+Setting $P = \log A + \log D$ and $Q = \log B + \log C$ ($P = Q$ on shell), the density $P^2 - Q^2$ has extended on-shell derivative $2Q\,dP - 2P\,dQ$ (supported on the $2$-faces $AB, AC, DB, DC$) with ambient exterior derivative $-4\,dP \wedge dQ \neq 0$, realizing this one-dimensional cell quotient to all orders.
+
+On the four-cube, let $r_{vw}$ denote the $w$-coefficient of the linearized extended corner equation at $v$ ($176$ ordered pairs with $\dist(v,w) \le 2$).
+Trivial quadratic $2$-face potentials $G_M$ span the $96$-dimensional symmetric subspace, so the $80$ skew functionals $r_{vw} - r_{wv}$ annihilate $G_M$ and evaluate the normalized face-$f$ column at a containing pair $(v,w)$ to $\varepsilon_f n_{f,v} n_{f,w} (\rho_{P_f(v)} - \rho_{P_f(w)})$.
+At the eight decimal bitmask pairs
+\[
+  (0,2),\quad (1,3),\quad (0,5),\quad (2,7),\quad
+  (0,10),\quad (4,14),\quad (0,4),\quad (8,12),
+\]
+for each pair $(v_f, w_f)$ all containing faces other than $f$ assign equal local signs $\rho_{P_g(v_f)} = \rho_{P_g(w_f)}$, yielding a strictly diagonal $8 \times 8$ matrix with diagonal entries $\pm 2\, n_{f,v_f} n_{f,w_f}$ and determinant $+2^8 \prod_{f=0}^7 n_{f,v_f} n_{f,w_f} \neq 0$.
+Hence all eight first-order cell coefficients vanish at every regular point; higher-order elimination, transverse division, and Proposition~\ref{prop:stencil} (as in Theorem~\ref{thm:bkp-nogo}) yield $\mathrm{Sol}/\mathrm{Triv} = 0$.
+
+\textbf{Part \textup{(iv)} (Linear rules and essential affine shifts).}
+Translate the base solution to the origin and write $(p_1, p_2, p_3) = (p, q, r)$.
+On face $f = (l, v_l)$, set $a_{li} = p_i$ ($i < l$) and $a_{li} = p_{i-1}$ ($i > l$), $z_i = (-1)^{v_i}$, $d_l = (-1)^l$, $n_l(v) = \prod_{i \neq l} a_{li}^{v_i}$, and $\varepsilon_{l,v_l} = d_l z_l$.
+Expand the pair values modulo constants in the three two-bit characters on the three free bits of face $(l, v_l)$:
+\[
+  \rho_l(v) = \sum_{k \neq l} h_{lk}(v_l) \prod_{j \notin \{l,k\}} z_j
+\]
+($24$ coefficients).
+Because $Q_f$ is linear, the skew first-order cell representative $\omega_1$ is realized by the exact multiplier $-\gamma_f Q_f/2$, so the $80$ skew equations
+\begin{equation}\label{eq:lin-glue}
+  \sum_{l : v_l = w_l} d_l z_l\, n_l(v) n_l(w)\,\big(\rho_l(v) - \rho_l(w)\big) = 0,
+  \qquad 1 \le \dist(v,w) \le 2,
+\end{equation}
+define the projected gluing matrix $Z(p,q,r)$ and are both necessary and sufficient for a multiplier solution; any solution with $\rho = 0$ is trivial by Section~\ref{sec:cell}, proving $\dim(\mathrm{Sol}/\mathrm{Triv}) = 24 - \rank Z(p,q,r)$ and $\mathrm{Sol} = \mathrm{Mult}$.
+
+Fix $k \in \{1,2,3,4\}$ and put $H_l(t) := d_l a_{lk} h_{lk}(t)$ ($l \neq k$).
+For a pair differing in bits $i, k$ (remaining bits $j, l$), separating the coefficients of $z_i$ and $z_k$ in~\eqref{eq:lin-glue} gives
+\begin{equation}\label{eq:lin-D}
+  a_{li} a_{lj}^{2 v_j} H_l(v_l) + a_{ji} a_{jl}^{2 v_l} H_j(v_j) = 0.
+\end{equation}
+Sorting $\{1,2,3,4\} \setminus \{k\}$ as $a < b < c$ and evaluating~\eqref{eq:lin-D} at $v_j = v_l = 0$ for $i = a, c, b$ gives $H_b(0) = -H_c(0)$, $H_a(0) = -H_b(0)$, and $(p_b + p_{b-1}) H_c(0) = 0$, while varying one side bit gives $H_l(1) = a_{jl}^2 H_l(0)$ (consistent whenever $p_b + p_{b-1} = 0$), leaving at most one parameter per $k$.
+Substituting~\eqref{eq:lin-D} into the edge equations ($\dist(v,w) = 1$, differing in bit $i$) yields for each $k \neq i$ the term $a_{li} a_{lj}^{2 v_j} H_l(v_l)(a_{lk}^{2 v_k - 1} - a_{jk}^{2 v_k - 1})$, which vanishes identically for $k \in \{1,4\}$, forces $p = q$ for $k = 2$ (from $i = 3$), and forces $q = r$ for $k = 3$ (from $i = 2$).
+Thus the four independent modes survive precisely under $q+r=0$ ($k=1$), $q+r=0 \wedge p=q$ ($k=2$), $p+q=0 \wedge q=r$ ($k=3$), and $p+q=0$ ($k=4$); since $k=2$ and $k=3$ are disjoint for $pqr \neq 0$, their sum equals $N(p,q,r)$.
+
+\textbf{Part \textup{(v)} (Quartic binomials).}
+Near a torus solution, choose common local logarithms $Y_v = \log X_v$ and center at the base point.
+Since $(e^t - 1)/t$ is a local unit, each binomial $B_A(\kappa)$ differs by a unit from the centered log-linear residual, whose linear parts in our slot order are $\ell_{1,-1,-1}, -\ell_{-1,1,1}$ ($A = 0167, 1457$), $\ell_{-1,1,-1}, -\ell_{1,-1,1}$ ($0257, 2467$), $\ell_{-1,-1,1}, -\ell_{1,1,-1}$ ($0347, 3567$), and $-\ell_{-1,-1,-1}$ ($1237$).
+Because $X_v \partial_{X_v} = \partial_{Y_v}$ transports corner stationarity and preserves ideals and their squares, part~\textup{(iv)} yields $\dim(\mathrm{Sol}/\mathrm{Triv}) = 2$ for the six mixed binomials and $0$ for $B_{1237}$, with every class represented by a logarithmic multiplier.
+\end{proof}
+
+\subsection{Explicit autonomous multiplier families and gauge non-invariance}
+On the line $p+q=0$ in the normalization $\ell_{1,-1,r}$ ($r \neq 0$), a nonzero autonomous class ($L_{l,0} = L_{l,1}$ in local slot order, spanning when $r \notin \{1,-1\}$) is given by $L_l = g_l \cdot \ell_{1,-1,r}$ with
+\[
+  g_1 = X_0 - X_1 + r(X_3 - X_5),\quad
+  g_2 = 2(X_0 + r X_3),\quad
+  g_3 = X_0 + X_2 + r(X_3 + X_6),\quad
+  g_4 = 0.
+\]
+In terms of the eight face residues $Q_0,\dots,Q_7$, its total action equals $Q_0(Q_1 - Q_5) + Q_1(Q_1 - 2Q_3 + Q_5) \in (I^4)^2$, directly certifying closure, all sixteen corner equations, and double zero; its skew restricted derivative on face $0$ detects nonconstant pair sums $(1,-1,-1,1)$, proving nontriviality for every $r \neq 0$.
+Direction reversal $d \mapsto 5 - d$ (swapping slots $1 \leftrightarrow 3$ and $4 \leftrightarrow 6$, setting $L'_l = -L_{5-l} \circ \rho$) produces the mirror family on $q+r=0$ for $\ell_{r,-1,1}$.
+
+Under the scaling gauge $X_v \mapsto \lambda^{|v|} X_v$ ($\lambda \neq 0$), $\ell_{p,q,r}$ maps to $\ell_{\lambda p, \lambda q, \lambda r}$ while upper-face homogeneous quadratic densities scale by $\lambda^2$.
+For the zero-centered homogeneous system, autonomy forces $h_{lk}(1) = h_{lk}(0)$ in~\eqref{eq:lin-D}, hence $a_{jl}^2 = 1$ for every surviving mode; thus at the projective triples $[1:-1:2]$, $[1:-1:-1]$, and $[1:2:-2]$, autonomous homogeneous quadratic classes exist only in the normalization pairs $\pm 1$, $\pm 1$, and $\pm 1/2$ respectively (where the two cancelling coefficients are $\pm 1$).
+Moreover, at the three special points $p, q, r \in \{\pm 1\}$ (and hence for all six mixed binomials in $\log X$), no autonomous quadratic Lagrangian satisfies~\textup{(iv)} (paper proof): decomposing each positional density into canonical multiplier, potential, and constraint square, global complementation negates the total action while preserving the tangent space, so its involution $C$ on the $5$-dimensional normal quotient satisfies $C^t M C = -M$ for the normal Hessian $M$, forcing $\det M = -\det M = 0$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.3cm}c>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{5.5cm}@{}}
+\toprule
+Cube family & Cell $E(2,1)$ & $\dim(\mathrm{Sol}/\mathrm{Triv})$ & Normalized on-shell class $\Phi$ \\
+\midrule
+Miwa $M_r$ ($r \neq 0$) & $0$ & $0$ & $\Phi = 0$ (torus main chart) \\
+Schwarzian BKP (untwisted) & $0$ & $0$ & $\Phi = 0$ (Zariski-open locus) \\
+Edge $E(1,r,0)$, $E(1,-1,1)$ & $1$ & $0$ & $\Phi = 0$ (every regular point, $r \neq 0$) \\
+Linear $\ell_{p,q,r}$ (generic) & $3$ & $0$ & $\Phi = 0$ (every solution) \\
+Linear on $p+q=0$ or $q+r=0$ & $3$ & $1$ (or $2$ special) & $\Phi = 0$ (multiplier only; incl.\ affine) \\
+Six mixed binomials ($\kappa \neq 0$) & $3$ & $2$ & $\Phi = 0$ (log-multiplier; torus) \\
+Symmetric binomial $B_{1237}$ & $3$ & $0$ & $\Phi = 0$ (torus) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\footnotesize\emph{Note.} All entries refer to local holomorphic solutions of the sixteen ambient corner equations on the indicated regular loci; special linear points are $[1:-1:1]$, $[1:1:-1]$, $[1:-1:-1]$. Closure-only rigidity is established for BKP in Theorem~\ref{thm:conjh}.}
+
+% ==============================================================================
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item Does the conclusion of Theorem~\ref{thm:conjh} (local holomorphic exactness modulo constants under on-shell closure alone) hold at every regular torus germ of $V^\circ_{\mathrm{BKP}}$, including the special symmetry locus $\tau_v \equiv 1$ where first-prolongation injectivity fails?
+  \item Do the corner-equation and closure-only rigidity theorems for lattice BKP (Theorems~\ref{thm:bkp-nogo} and~\ref{thm:conjh}) hold for smooth ($C^\infty$) real-valued germs on a regular real locus, where flat remainders are not controlled by formal Taylor series?
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\bibitem{LN09a}
+S.~B.~Lobb and F.~W.~Nijhoff,
+\emph{Lagrangian multiforms and multidimensional consistency},
+\href{https://doi.org/10.1088/1751-8113/42/45/454013}{J.\ Phys.\ A \textbf{42} (2009), 454013},
+\href{https://arxiv.org/abs/0903.4086}{arXiv:0903.4086}.
+
+\bibitem{LNQ09}
+S.~B.~Lobb, F.~W.~Nijhoff, and G.~R.~W.~Quispel,
+\emph{Lagrangian multiform structure for the lattice KP system},
+\href{https://doi.org/10.1088/1751-8113/42/47/472002}{J.\ Phys.\ A \textbf{42} (2009), 472002},
+\href{https://arxiv.org/abs/0906.5282}{arXiv:0906.5282}.
+
+\bibitem{BPS15}
+R.~Boll, M.~Petrera, and Y.~B.~Suris,
+\emph{On the Variational Interpretation of the Discrete KP Equation},
+in A.~I.~Bobenko (ed.),
+\href{https://link.springer.com/chapter/10.1007/978-3-662-50447-5_12}{\emph{Advances in Discrete Differential Geometry}, Springer (2016), 379--405},
+\href{https://arxiv.org/abs/1506.00729}{arXiv:1506.00729}.
+
+\bibitem{Nij22}
+F.~W.~Nijhoff,
+\emph{Lagrangian} $3$-\emph{form structure for the Darboux system and the KP hierarchy},
+\href{https://doi.org/10.1007/s11005-023-01641-7}{Lett.\ Math.\ Phys.\ \textbf{113} (2023), 27},
+\href{https://arxiv.org/abs/2206.14338}{arXiv:2206.14338}.
+
+\bibitem{FV25}
+E.~V.~Ferapontov and M.~Vermeeren,
+\emph{Lagrangian multiforms and dispersionless integrable systems},
+\href{https://doi.org/10.1007/s11005-025-02016-w}{Lett.\ Math.\ Phys.\ \textbf{115} (2025), 125},
+\href{https://arxiv.org/abs/2503.22615}{arXiv:2503.22615}.
+
+\bibitem{XFP26}
+L.~Xue, E.~V.~Ferapontov, and M.~V.~Pavlov,
+\emph{Lagrangian formulation of the Darboux system},
+\href{https://arxiv.org/abs/2603.05211}{arXiv:2603.05211} (2026).
+\end{thebibliography}
+
+\end{document}

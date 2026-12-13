@@ -1,0 +1,113 @@
+version: "v0.4"
+
+project:
+  name: "Local rigidity of eight-point BKP multiforms and uniqueness for lattice KP (V-BKP)"
+  description: >-
+    Pure-Mathlib Lean 4 formalization of local holomorphic rigidity for eight-point
+    discrete BKP (Miwa) Lagrangian 3-forms and four-cube KP uniqueness: (1) unconditional
+    local holomorphic closure-only exactness (Conjecture H) at the rational BKP witness a*
+    for both constant and zero on-shell closure; (2) holomorphic four-cube off-shell stencil
+    exactness; (3) all sixteen biholomorphic BKP star charts and 64 seven-coordinate
+    face-projection submersions at a*; and (4) holomorphic Miwa cell rigidity, BKP corner
+    rigidity, strictly 3D planar-EL rigidity, four-cube KP uniqueness, and the complete
+    formal-series variational census. Verified across 211 Lean 4.36 module files (8,430
+    audited declarations) using only standard foundational axioms.
+  license: "Apache-2.0"
+  authors:
+    - "Kristoffer Josefsson"
+  responsible_maintainers:
+    - "Kristoffer Josefsson"
+
+classification:
+  arxiv: []
+  msc2020:
+    - "37K10"
+    - "37K60"
+    - "39A14"
+    - "58E30"
+    - "32A05"
+
+sources:
+  - title: "Local rigidity of eight-point BKP multiforms and uniqueness for lattice KP"
+    authors:
+      - "Kristoffer Josefsson"
+    contributors:
+      - name: "Kristoffer Josefsson"
+        role: "author"
+    id: "vbkp-lagrangian-multiforms-2026"
+    type: "manuscript"
+    location: "paper/lagrangian-multiforms-kp-bkp.tex"
+    relationship: "primary"
+    note: "Companion 19-page manuscript included under paper/."
+    license: "Apache-2.0"
+    author_endorsement: "author-submitted"
+
+related_formalizations: []
+
+status:
+  scope: "complete-core"
+  sorry_count: 0
+  sorry_in_definitions: false
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "ai-assisted-formalization"
+      models:
+        - "gpt-6.1-sol"
+        - "claude-opus-5-5"
+      framework: "aimax / Lean 4.36"
+      tool_setup: "Lean 4 v4.36.0 with Mathlib v4.36.0, etale slot governance, lake comparator"
+      cost:
+        wall_time: "~70 minutes for the analytic holomorphic bridge (8 modules, 6,579 LOC)"
+        spend_usd: "subscription quota"
+        hardware: "Linux x86_64 workstation (40 cores, 250 GB RAM)"
+      prompting_notes: "Modular decomposition into 211 pure-Mathlib Lean 4.36 module files with kernel-checked modular minors, prolongation by differentiation, radial linear ODE Cauchy majorants, and independent kernel axiom audits."
+  spend_usd: "subscription quota"
+  notes: "Zero custom axioms, zero sorry, zero native_decide."
+
+fidelity:
+  divergences: >-
+    The holomorphic witness theorems—unconditional local holomorphic Conjecture H at a*
+    (both constant and literal zero closure), all 16 biholomorphic BKP star charts and 64
+    face submersions at a*, holomorphic four-cube off-shell stencil exactness, holomorphic
+    Miwa cell rigidity, holomorphic BKP corner rigidity and planar-EL rigidity at the
+    constant torus point, and holomorphic four-cube KP uniqueness given a holomorphic
+    reference density—are kernel-checked in pure Mathlib. Extensions to arbitrary regular
+    base points or a Zariski-open neighbourhood of a*, as well as exact graded-module
+    Hilbert-series checks, remain paper proofs/computations in the companion manuscript.
+
+review:
+  status: "self-audited"
+  reviewers:
+    - "Kristoffer Josefsson"
+  notes: "Audited via VBKPAxiomAudit (884 listed theorems + 7,546 additional declarations), check-lean-sources.py, validate-formalization.rb, and lake comparator (Lean + con-ron + nanoda)."
+
+alignment:
+  namespace: "VBKPChallenge"
+  statements:
+    - source: "Theorem 7.1 (Unconditional local holomorphic Conjecture H at a*, constant closure)"
+      lean: "VBKPChallenge.thm_holomorphic_conjectureH_at_star"
+      module: "Challenge"
+      status: "proved"
+      note: "Backed by Analytic.ambient_holomorphic_conjectureH_at_star."
+    - source: "Theorem 7.1 (Literal zero-closure holomorphic Conjecture H at a*)"
+      lean: "VBKPChallenge.thm_holomorphic_conjectureH_zero_at_star"
+      module: "Challenge"
+      status: "proved"
+      note: "Backed by Analytic.ambient_holomorphic_conjectureH_zero_at_star."
+    - source: "Proposition 2.2 (Holomorphic four-cube off-shell stencil exactness)"
+      lean: "VBKPChallenge.thm_holomorphic_stencil_exactness"
+      module: "Challenge"
+      status: "proved"
+      note: "Backed by Analytic.holomorphic_stencil_exactness."
+    - source: "Section 2 (All 16 biholomorphic BKP star charts & 64 face submersions at a*)"
+      lean: "VBKPChallenge.thm_bkp_star_charts_at_star"
+      module: "Challenge"
+      status: "proved"
+      note: "Backed by Analytic.bkpStarChartsAtStar."
+
+acknowledgements: "Built with Lean 4 (v4.36.0), Mathlib, and Palomar Registry tooling."
