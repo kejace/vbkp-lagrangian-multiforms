@@ -40,7 +40,7 @@ sources:
     id: "vbkp-lagrangian-multiforms-2026"
     type: "original-proof"
     location: "paper/lagrangian-multiforms-kp-bkp.tex (Proposition 2.2, Theorem 7.1)"
-    relationship: "formalizes"
+    relationship: "other"
     note: "Companion 19-page manuscript included under paper/."
     license: "Apache-2.0"
     author_endorsement: "participated"
