@@ -96,7 +96,7 @@ Applying the same cell and gluing machinery to the six-point octahedron equation
 
 \paragraph{Formal verification.}
 The accompanying Lean~4 development verifies all algebraic, formal-series, and local holomorphic witness theorems in pure Mathlib without unproved placeholders or trusted external evaluation, using only propositional extensionality, classical choice, and quotient soundness as foundational axioms.
-In particular, it proves holomorphic four-cube off-shell stencil exactness (Proposition~\ref{prop:stencil}), holomorphic Miwa rank-$3$ cell rigidity (Theorem~\ref{thm:miwa-oct}), holomorphic BKP eight-point corner rigidity and strictly three-dimensional planar-EL rigidity at the constant torus point (Theorems~\ref{thm:bkp-nogo} and~\ref{thm:planar-el-3d}), holomorphic four-cube KP uniqueness given a holomorphic reference density (Theorem~\ref{thm:kp-4cube}), and—at the rational witness $a^*$ of Theorem~\ref{thm:conjh}—both all sixteen holomorphic BKP star charts and unconditional local holomorphic closure-only exactness (modulo face constants for constant closure and literally for zero closure, via kernel-checked modular minors, prolongation by differentiation, and a convergent radial first-order linear system).
+In particular, it proves holomorphic four-cube off-shell stencil exactness (Proposition~\ref{prop:stencil}), holomorphic Miwa rank-$3$ cell rigidity (Theorem~\ref{thm:miwa-oct}), holomorphic BKP eight-point corner rigidity and strictly three-dimensional planar-EL rigidity at the constant torus point (Theorems~\ref{thm:bkp-nogo} and~\ref{thm:planar-el-3d}), holomorphic four-cube KP uniqueness given a holomorphic reference density (Theorem~\ref{thm:kp-4cube}), and—at the rational witness $a^*$ of Theorem~\ref{thm:conjh}—both all sixteen holomorphic BKP star charts and unconditional local holomorphic closure-only exactness (modulo face constants for constant closure and literally for zero closure, via kernel-checked modular minors, prolongation by differentiation, and a convergent radial first-order linear system); it also verifies the coupled-cubic injectivity criterion, codimension-$\ge 2$ non-divisoriality of the proportional-normal locus, rank-drop sharpness witness at $\tau_v \equiv 1$, and height-one discrete-valuation-ring pole removal of Proposition~\ref{prop:coupled-cubic-pole}.
 Extensions to arbitrary regular base points or a Zariski-open neighbourhood of $a^*$, as well as exact graded-module checks, remain marked \textup{(paper proof)} or \textup{(computation)}, respectively.
 
 % ==============================================================================
@@ -602,6 +602,58 @@ Radial integration yields convergent $M_f$ with $\sum_f \varepsilon_f M_f \equiv
 At the special constant point $\tau_v \equiv 1$, the same exact-$\Q$ computation gives $\dim(P/D)_d = 6$ for all $d \ge 4$ (so $\ker\delta_1$ has dimension at least $6$ in each degree $d \ge 4$); thus first-prolongation injectivity fails at $\tau_v \equiv 1$, making a generic point such as $a^*$ essential for Step~2.
 \end{remark}
 
+\begin{proposition}[Coupled cubic injectivity, codimension-$\ge 2$ proportional normals, and height-one pole removal]\label{prop:coupled-cubic-pole}
+Let $\K$ be a field of characteristic $0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item \emph{Single-face cubic kernel and coupled injectivity.}
+  On a single three-cube with nonzero face normal $n \in (\K^*)^8$, the $40 \times 36$ support-constraint matrix cutting out square-supported homogeneous cubics divisible by $\sum_{v=0}^7 n_v x_v$ has exact rank $33$ (certified over $\Z$ by a $33 \times 33$ minor of determinant $-16$), and its $3$-dimensional kernel is spanned by the three opposite-square quadratic forms $L_d^2 - L_d R_d + R_d^2$ ($d \in \{1,2,3\}$).
+  On the four-cube with nonzero face normals $n_f \in (\K^*)^8$, if no pair of adjacent $3$-faces has proportional restricted normals on their shared $2$-face, then the restriction map $B_3^{\mathrm{amb}} \to \bigoplus_{f=0}^7 \Sym^3(F_f)$ is injective (full rank $\beta_3 = 368$).
+  \item \emph{Non-divisoriality on the BKP main component.}
+  In the localized $11$-variable star torus coordinate ring of $V^\circ_{\mathrm{BKP}}$, no prime element divides all $2 \times 2$ proportionality minors of the restricted BKP face normals on a shared $2$-face; consequently, the proportional-normal locus on $V^\circ_{\mathrm{BKP}}$ contains no prime divisor \textup{(}codimension $\ge 2$\textup{)}.
+  \item \emph{Sharpness at $\tau_v \equiv 1$.}
+  At the regular torus point $\tau_v \equiv 1 \in V^\circ_{\mathrm{BKP}}$, adjacent restricted normals coincide on shared $2$-faces, and the nonzero coupled cubic coboundary with square primitive $\pm(X_0 - X_1 - X_2 + X_3)^3$ on the four $2$-faces fixing two global axes \textup{(}producing four nonzero face components $\pm\big((X_0 - X_1 - X_3 + X_5)^3 + (X_2 - X_4 - X_6 + X_7)^3\big)$ in slot order\textup{)} vanishes on every face tangent hyperplane.
+  Hence $\rank\big(B_3^{\mathrm{amb}} \to \bigoplus_{f=0}^7 \Sym^3(F_f)\big) \le 367 < 368$ at $\tau_v \equiv 1$.
+  \item \emph{Height-one pole removal.}
+  Let $R$ be a discrete valuation ring containing $\Q$ with uniformizer $p$ and fraction field $K$, and let $D : R \to R$ be a derivation \textup{(}extending to $D_K$ on $K$\textup{)} with $p \nmid Dp$.
+  Every solution $Y \in K^m$ of a first-order linear differential system $D_K Y = A Y + b$ with regular coefficients $A \in M_m(R)$ and $b \in R^m$ satisfies $Y \in R^m$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For~\textup{(i)}, writing a square-supported cubic vanishing on $\sum_v n_v x_v = 0$ as $(\sum_v n_v x_v) Q(x)$ and normalizing $q_{ij} \mapsto q_{ij}/(n_i n_j)$ reduces vanishing of the $40$ unsupported cubic monomials to a single integer $40 \times 36$ system of rank $33$ (via the $33 \times 33$ minor with determinant $-16$).
+Since $(L_d + R_d)(L_d^2 - L_d R_d + R_d^2) = L_d^3 + R_d^3$, every face component of $M \in \ker\big(B_3^{\mathrm{amb}} \to \bigoplus_f \Sym^3(F_f)\big)$ takes the form $M_f = \sum_{d=1}^3 c_{f,d}(L_{f,d}^3 + R_{f,d}^3)$, where $L_{f,d}, R_{f,d}$ are the weighted coordinate sums on the opposite $2$-faces of $f$ orthogonal to axis $d$.
+For each shared $2$-face $\sigma = f \cap g$, applying the four distinct-vertex triple derivatives $\partial_{v_1}\partial_{v_2}\partial_{v_3}$ ($v_1, v_2, v_3 \in \sigma$) to the off-shell identity $\sum_h \varepsilon_h M_h = 0$ isolates the two faces $f, g$ and gives
+\[
+  \varepsilon_f c_{f,d(\sigma)} \prod_{j \neq i} n_{f,\sigma(j)}
+  = -\varepsilon_g c_{g,d(\sigma)} \prod_{j \neq i} n_{g,\sigma(j)}
+  \qquad (i \in \{1,2,3,4\}).
+\]
+If $c_{f,d(\sigma)} \neq 0$, multiplying by $n_{f,\sigma(i)} n_{g,\sigma(i)}$ forces $n_{g,\sigma(i)} = \lambda\, n_{f,\sigma(i)}$ for a common nonzero scalar $\lambda$, contradicting non-proportionality.
+Hence all $c_{f,d} = 0$ and $M = 0$.
+
+For~\textup{(ii)}, on the shared $2$-face $\sigma = \{\varnothing, 1, 2, 12\}$ between the lower faces $f_4$ and $f_3$ in the star chart~\eqref{eq:bkp-chart}, the restricted BKP normals are $(x_{123}, -x_{23}, x_{13}, -x_3)$ and $(x_{124}, -x_{24}, x_{14}, -x_4)$.
+Two of their $2\times 2$ minors are
+\[
+  -(x_3 x_{14} - x_{13} x_4) = -x_3\!\left(x_{14} - \frac{x_{13} x_4}{x_3}\right),
+  \qquad
+  x_3 x_{24} - x_{23} x_4 = x_3\!\left(x_{24} - \frac{x_{23} x_4}{x_3}\right).
+\]
+Any prime element dividing both in the star torus ring lifts to an irreducible polynomial $q$ in the $11$ free star coordinates dividing both $x_3 x_{14} - x_{13} x_4$ and $x_3 x_{24} - x_{23} x_4$; the second factor has degree $0$ in $x_{14}$, so $q$ is independent of $x_{14}$, and differentiating the first factorization in $x_{14}$ yields $q \mid x_3$, a unit in the torus ring.
+
+For~\textup{(iii)}, at $\tau_v \equiv 1$ the face gradient in slot order is $(1,-1,1,-1,-1,1,-1,1)$, so $L = X_0 - X_1 - X_3 + X_5$ and $R = X_2 - X_4 - X_6 + X_7$ sum to the tangent linear form, whence $L^3 + R^3 = (L+R)(L^2 - LR + R^2)$ vanishes on the tangent hyperplane; direct substitution verifies that the four signed copies of $(X_0 - X_1 - X_2 + X_3)^3$ have the stated nonzero coboundary.
+
+For~\textup{(iv)}, clear a common power $p^k$ ($k \ge 0$) so $u = p^k Y \in R^m$.
+If $k \ge 1$, applying $D_K$ to $u_i = p^k Y_i$ and using $D_K Y = A Y + b$ yields
+\[
+  k\,(Dp)\, u_i = p\,\Big(D u_i - \sum_j A_{ij} u_j - p^k b_i\Big) \in pR.
+\]
+Because $k \in \Q^* \subset R^\times$ and $p \nmid Dp$, primality of $p$ forces $p \mid u_i$ for all $i$, lowering $k$ by induction until $k = 0$.
+\end{proof}
+
+\begin{remark}[Scope toward all-torus-germ rigidity]\label{rem:moving-center-scope}
+Proposition~\ref{prop:coupled-cubic-pole} supplies the coupled-cubic and codimension-two analytic extension ingredients needed to move the base point in Step~5 of Theorem~\ref{thm:conjh}: outside the codimension-$\ge 2$ proportional-normal locus on $V^\circ_{\mathrm{BKP}}$, the coupled cubic restriction retains full rank $368$, keeping the coefficients of the first-order linear system $\partial_i Y = A_i(z) Y + b_i(z)$ regular at every prime divisor, where part~\textup{(iv)} removes any height-one poles of meromorphic solutions.
+Extending the single-witness theorem at $a^*$ to every regular torus germ on $V^\circ_{\mathrm{BKP}}$ still requires establishing per-degree generic-point transfer across $V^\circ_{\mathrm{BKP}}$ \textup{(}linking the fixed-point symbol and prolongation bounds of Steps~2--4 to a regular-locus family\textup{)}, and separately resolving points on the codimension-$\ge 2$ proportional-normal and symmetry loci \textup{(}such as $\tau_v \equiv 1$\textup{)}, where both first-prolongation injectivity fails and the coupled cubic rank drops to at most $367$.
+\end{remark}
+
 % ==============================================================================
 \section{Variational classification across consistent cube families}\label{sec:census}
 
@@ -721,7 +773,7 @@ Symmetric binomial $B_{1237}$ & $3$ & $0$ & $\Phi = 0$ (torus) \\
 \section{Open problems}\label{sec:open}
 
 \begin{enumerate}[label=\textup{(\arabic*)}]
-  \item Does the conclusion of Theorem~\ref{thm:conjh} (local holomorphic exactness modulo constants under on-shell closure alone) hold at every regular torus germ of $V^\circ_{\mathrm{BKP}}$, including the special symmetry locus $\tau_v \equiv 1$ where first-prolongation injectivity fails?
+  \item Does the conclusion of Theorem~\ref{thm:conjh} (local holomorphic exactness modulo constants under on-shell closure alone) hold at every regular torus germ of $V^\circ_{\mathrm{BKP}}$, including the codimension-$\ge 2$ proportional-normal locus and the special symmetry point $\tau_v \equiv 1$ where both first-prolongation injectivity fails and the coupled cubic rank drops to at most $367$ (Proposition~\ref{prop:coupled-cubic-pole})?
   \item Do the corner-equation and closure-only rigidity theorems for lattice BKP (Theorems~\ref{thm:bkp-nogo} and~\ref{thm:conjh}) hold for smooth ($C^\infty$) real-valued germs on a regular real locus, where flat remainders are not controlled by formal Taylor series?
 \end{enumerate}
 

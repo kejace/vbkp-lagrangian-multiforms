@@ -10,8 +10,13 @@ project:
     exactness; (3) all sixteen biholomorphic BKP star charts and 64 seven-coordinate
     face-projection submersions at a*; and (4) holomorphic Miwa cell rigidity, BKP corner
     rigidity, strictly 3D planar-EL rigidity, four-cube KP uniqueness, and the complete
-    formal-series variational census. Verified across 211 Lean 4.36 module files (8,430
-    audited declarations) using only standard foundational axioms.
+    formal-series variational census; and (5) Phase A moving-center rigidity ingredients
+    (rank-33 det=-16 coupled-cubic minor certificate, 3D opposite-square cubic kernel,
+    coupled cubic injectivity outside the codimension>=2 proportional-normal locus on the
+    BKP main component, rank<=367 sharpness witness at tau=1, and DVR height-one pole
+    removal). Verified across 213 Lean 4.36 module files (8,430 audited declarations plus
+    35 theorems in two con-ron-verified Phase A modules, commit 96177a9) using only
+    standard foundational axioms.
   license: "Apache-2.0"
   authors:
     - "Kristoffer Josefsson"
@@ -41,7 +46,7 @@ sources:
     type: "original-proof"
     location: "paper/lagrangian-multiforms-kp-bkp.tex (Proposition 2.2, Theorem 7.1)"
     relationship: "other"
-    note: "Companion 19-page manuscript included under paper/."
+    note: "Companion 20-page manuscript included under paper/."
     license: "Apache-2.0"
     author_endorsement: "participated"
   - title: "Lagrangian multiforms and multidimensional consistency"
@@ -130,9 +135,9 @@ automation:
         wall_time: "~70 minutes for the analytic holomorphic bridge (8 modules, 6,579 LOC)"
         spend_usd: "subscription quota"
         hardware: "Linux x86_64 workstation (40 cores, 250 GB RAM)"
-      prompting_notes: "Modular decomposition into 211 pure-Mathlib Lean 4.36 module files with kernel-checked modular minors, prolongation by differentiation, radial linear ODE Cauchy majorants, and independent kernel axiom audits."
+      prompting_notes: "Modular decomposition into 213 pure-Mathlib Lean 4.36 module files with kernel-checked modular minors, prolongation by differentiation, radial linear ODE Cauchy majorants, coupled-cubic integer minor and DVR pole-removal certificates, and independent kernel axiom audits."
   spend_usd: "subscription quota"
-  notes: "Zero custom axioms, zero sorry, zero native_decide."
+  notes: "Zero custom axioms, zero sorry, zero native_decide. Phase A moving-center modules CoupledCubicMinor.lean (716 LOC, 21 theorems) and ProportionalLocus.lean (700 LOC, 14 theorems) total 1,416 LOC (commit 96177a9) and pass con-ron verification."
 
 fidelity:
   divergences: >-
@@ -141,15 +146,28 @@ fidelity:
     face submersions at a*, holomorphic four-cube off-shell stencil exactness, holomorphic
     Miwa cell rigidity, holomorphic BKP corner rigidity and planar-EL rigidity at the
     constant torus point, and holomorphic four-cube KP uniqueness given a holomorphic
-    reference density—are kernel-checked in pure Mathlib. Extensions to arbitrary regular
-    base points or a Zariski-open neighbourhood of a*, as well as exact graded-module
-    Hilbert-series checks, remain paper proofs/computations in the companion manuscript.
+    reference density—are kernel-checked in pure Mathlib. In addition, the Phase A
+    moving-center rigidity modules (commit 96177a9, 1,416 LOC, con-ron-verified) are
+    kernel-checked in pure Mathlib: IntegrableSystems/Variational/VBKP/ConjH/CoupledCubicMinor.lean
+    (716 LOC, 21 theorems: 40x36 rank-33 integer minor certificate with det = -16,
+    3-dimensional opposite-square cubic kernel, coupled_proportionality, and DVR
+    height_one_pole_removal_rat) and IntegrableSystems/Variational/VBKP/ConjH/ProportionalLocus.lean
+    (700 LOC, 14 theorems: coupled_cubic_injective_of_not_proportional,
+    bkp_proportional_no_prime_divisor proving the proportional-normal locus on the BKP main
+    component has codimension >= 2 with no prime divisor, and the explicit sharpness
+    witness proportional_normal_nonzero_kernel showing the coupled cubic restriction rank
+    drops to <= 367 < 368 at tau = 1; Proposition 7.4 of the companion manuscript).
+    Phase B—per-degree generic-point transfer (V-1) required to extend the single-witness
+    theorem at a* to all regular torus germs on V^circ_BKP, together with special
+    codimension >= 2 proportional-normal/symmetry points such as tau = 1 and exact
+    graded-module Hilbert-series checks—remains paper proof/computation or open in the
+    companion manuscript.
 
 review:
   status: "self-assessed"
   reviewers:
     - "Kristoffer Josefsson"
-  notes: "Audited via VBKPAxiomAudit (884 listed theorems + 7,546 additional declarations), check-lean-sources.py, validate-formalization.rb, and lake comparator (Lean + con-ron + nanoda)."
+  notes: "Audited via VBKPAxiomAudit (884 listed theorems + 7,546 additional declarations), con-ron verification of Phase A modules CoupledCubicMinor.lean and ProportionalLocus.lean (35 theorems, 1,416 LOC, commit 96177a9), check-lean-sources.py, validate-formalization.rb, and lake comparator (Lean + con-ron + nanoda)."
 
 alignment:
   namespace: "VBKPChallenge"
