@@ -9,14 +9,17 @@ project:
     for both constant and zero on-shell closure; (2) holomorphic four-cube off-shell stencil
     exactness; (3) all sixteen biholomorphic BKP star charts and 64 seven-coordinate
     face-projection submersions at a*; and (4) holomorphic Miwa cell rigidity, BKP corner
-    rigidity, strictly 3D planar-EL rigidity, four-cube KP uniqueness, and the complete
-    formal-series variational census; and (5) Phase A moving-center rigidity ingredients
-    (rank-33 det=-16 coupled-cubic minor certificate, 3D opposite-square cubic kernel,
-    coupled cubic injectivity outside the codimension>=2 proportional-normal locus on the
-    BKP main component, rank<=367 sharpness witness at tau=1, and DVR height-one pole
-    removal). Verified across 213 Lean 4.36 module files (8,430 audited declarations plus
-    35 theorems in two con-ron-verified Phase A modules, commit 96177a9) using only
-    standard foundational axioms.
+    rigidity, strictly 3D planar-EL rigidity, four-cube KP uniqueness (at the specified
+    rational torus point FormalKPCharts.point, assuming holomorphic reference densities
+    realizing the required derivative classes), and the complete formal-series variational
+    census; and (5) Phase A moving-center rigidity ingredients (rank-33 det=-16 coupled-cubic
+    minor certificate, 3D opposite-square cubic kernel, coupled cubic injectivity outside the
+    proportional-normal locus, codimension>=2 non-divisoriality of the proportionality minors
+    on the representative shared square {0,1,2,3} in one star chart, rank<=367 sharpness
+    witness at tau=1, and DVR height-one pole removal). Verified across 213 Lean 4.36 module
+    files (compiled via VBKPLagrangianMultiforms, with 8,430 declarations in VBKPAxiomAudit
+    plus 35 theorems in two con-ron-verified Phase A modules) using only standard foundational
+    axioms.
   license: "Apache-2.0"
   authors:
     - "Kristoffer Josefsson"
@@ -44,7 +47,7 @@ sources:
         role: "author"
     id: "vbkp-lagrangian-multiforms-2026"
     type: "original-proof"
-    location: "paper/lagrangian-multiforms-kp-bkp.tex (Proposition 2.2, Theorem 7.1)"
+    location: "paper/lagrangian-multiforms-kp-bkp.tex (Proposition 3.2, Theorem 7.2)"
     relationship: "other"
     note: "Companion 20-page manuscript included under paper/."
     license: "Apache-2.0"
@@ -54,7 +57,7 @@ sources:
       - "S. B. Lobb"
       - "F. W. Nijhoff"
     id: "doi:10.1088/1751-8113/42/45/454013; arXiv:0903.4086"
-    type: "article"
+    type: "paper"
     relationship: "background"
     note: "Introduces Lagrangian multiforms and the on-shell closure relation."
     author_endorsement: "not-contacted"
@@ -64,7 +67,7 @@ sources:
       - "F. W. Nijhoff"
       - "G. R. W. Quispel"
     id: "doi:10.1088/1751-8113/42/47/472002; arXiv:0906.5282"
-    type: "article"
+    type: "paper"
     relationship: "background"
     note: "Constructs the discrete KP Lagrangian 3-form whose uniqueness is analyzed here."
     author_endorsement: "not-contacted"
@@ -74,15 +77,15 @@ sources:
       - "M. Petrera"
       - "Y. B. Suris"
     id: "arXiv:1506.00729"
-    type: "article"
+    type: "paper"
     relationship: "background"
-    note: "Discrete variational / corner-equation formulation of lattice KP and BKP."
+    note: "Discrete variational / corner-equation formulation of lattice KP."
     author_endorsement: "not-contacted"
   - title: "Lagrangian 3-form structure for the Darboux system and the KP hierarchy"
     authors:
       - "F. W. Nijhoff"
     id: "doi:10.1007/s11005-023-01641-7; arXiv:2206.14338"
-    type: "article"
+    type: "paper"
     relationship: "background"
     note: "Background on 3-form Lagrangian multiform structures for KP-type systems."
     author_endorsement: "not-contacted"
@@ -145,18 +148,23 @@ fidelity:
     (both constant and literal zero closure), all 16 biholomorphic BKP star charts and 64
     face submersions at a*, holomorphic four-cube off-shell stencil exactness, holomorphic
     Miwa cell rigidity, holomorphic BKP corner rigidity and planar-EL rigidity at the
-    constant torus point, and holomorphic four-cube KP uniqueness given a holomorphic
-    reference density—are kernel-checked in pure Mathlib. In addition, the Phase A
-    moving-center rigidity modules (commit 96177a9, 1,416 LOC, con-ron-verified) are
-    kernel-checked in pure Mathlib: IntegrableSystems/Variational/VBKP/ConjH/CoupledCubicMinor.lean
-    (716 LOC, 21 theorems: 40x36 rank-33 integer minor certificate with det = -16,
-    3-dimensional opposite-square cubic kernel, coupled_proportionality, and DVR
-    height_one_pole_removal_rat) and IntegrableSystems/Variational/VBKP/ConjH/ProportionalLocus.lean
-    (700 LOC, 14 theorems: coupled_cubic_injective_of_not_proportional,
-    bkp_proportional_no_prime_divisor proving the proportional-normal locus on the BKP main
-    component has codimension >= 2 with no prime divisor, and the explicit sharpness
-    witness proportional_normal_nonzero_kernel showing the coupled cubic restriction rank
-    drops to <= 367 < 368 at tau = 1; Proposition 7.4 of the companion manuscript).
+    constant torus point, and holomorphic four-cube KP uniqueness at the specified rational
+    torus point FormalKPCharts.point assuming holomorphic reference densities realizing the
+    required derivative classes (whereas manuscript Theorem 6.3 covers every torus point)—are
+    kernel-checked in pure Mathlib. In addition, the Phase A moving-center rigidity modules
+    (imported by VBKPLagrangianMultiforms and independently verified by con-ron, outside
+    comparator.json) are kernel-checked in pure Mathlib:
+    IntegrableSystems/Variational/VBKP/ConjH/CoupledCubicMinor.lean (716 LOC, 21 theorems:
+    40x36 rank-33 integer minor certificate with det = -16, 3-dimensional opposite-square
+    cubic kernel, coupled_proportionality, and DVR height_one_pole_removal_rat) and
+    IntegrableSystems/Variational/VBKP/ConjH/ProportionalLocus.lean (700 LOC, 14 theorems:
+    coupled_cubic_injective_of_not_proportional, bkp_proportional_no_prime_divisor proving
+    codimension >= 2 with no prime divisor for the proportionality minors of one adjacent
+    face pair on the representative shared square {0,1,2,3} in one star chart—extending by
+    symmetry to the union over all 24 shared squares is an informal argument in the
+    manuscript—and the explicit sharpness witness proportional_normal_nonzero_kernel showing
+    the coupled cubic restriction rank drops to <= 367 < 368 at tau = 1; Proposition 7.4 of
+    the companion manuscript).
     Phase B—per-degree generic-point transfer (V-1) required to extend the single-witness
     theorem at a* to all regular torus germs on V^circ_BKP, together with special
     codimension >= 2 proportional-normal/symmetry points such as tau = 1 and exact
@@ -172,17 +180,17 @@ review:
 alignment:
   namespace: "VBKPChallenge"
   statements:
-    - source: "Theorem 7.1 (Unconditional local holomorphic Conjecture H at a*, constant closure)"
+    - source: "Theorem 7.2 (Unconditional local holomorphic Conjecture H at a*, constant closure)"
       lean: "VBKPChallenge.thm_holomorphic_conjectureH_at_star"
       module: "Challenge"
       status: "proved"
       note: "Backed by Analytic.ambient_holomorphic_conjectureH_at_star."
-    - source: "Theorem 7.1 (Literal zero-closure holomorphic Conjecture H at a*)"
+    - source: "Theorem 7.2 (Literal zero-closure holomorphic Conjecture H at a*)"
       lean: "VBKPChallenge.thm_holomorphic_conjectureH_zero_at_star"
       module: "Challenge"
       status: "proved"
       note: "Backed by Analytic.ambient_holomorphic_conjectureH_zero_at_star."
-    - source: "Proposition 2.2 (Holomorphic four-cube off-shell stencil exactness)"
+    - source: "Proposition 3.2 (Holomorphic four-cube off-shell stencil exactness)"
       lean: "VBKPChallenge.thm_holomorphic_stencil_exactness"
       module: "Challenge"
       status: "proved"

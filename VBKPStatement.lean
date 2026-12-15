@@ -65,9 +65,8 @@ def d_top (M : ThreeFace → CubeField → ℂ) : CubeField → ℂ :=
 
 /-- Bitmask index (0..15) of a Boolean four-cube vertex. -/
 def vertexIndex (v : CubeVertex) : Fin 16 :=
-  ⟨(if v 0 then 1 else 0) + (if v 1 then 2 else 0) +
-    (if v 2 then 4 else 0) + (if v 3 then 8 else 0), by
-      split_ifs <;> omega⟩
+  Fin.ofNat 16 ((if v 0 then 1 else 0) + (if v 1 then 2 else 0) +
+    (if v 2 then 4 else 0) + (if v 3 then 8 else 0))
 
 /-- The eleven radius-two star vertex bitmasks centered at `0`. -/
 def bkpStarVertex : Fin 11 → Fin 16 := ![0, 1, 2, 4, 8, 3, 5, 9, 6, 10, 12]
@@ -113,7 +112,7 @@ def bkpMainChart : Set (Fin 16 → ℂ) :=
 
 /-- Radius-two star bitmasks centered at vertex `v`. -/
 def starMask (v : Fin 16) (i : Fin 11) : Fin 16 :=
-  ⟨(v.val ^^^ (bkpStarVertex i).val) % 16, Nat.mod_lt _ (by decide)⟩
+  Fin.ofNat 16 (v.val ^^^ (bkpStarVertex i).val)
 
 /-- Eleven-coordinate star projection centered at vertex `v`. -/
 def bkpStarProjection (v : Fin 16) (x : Fin 16 → ℂ) : Fin 11 → ℂ :=
