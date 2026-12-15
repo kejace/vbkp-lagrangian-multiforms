@@ -133,13 +133,14 @@ def bkpTransverseConstraints (v : Fin 16) (x : Fin 16 → ℂ) : Fin 5 → ℂ :
 def bkpFaceProjection (j : ThreeFace × Fin 8) (x : Fin 16 → ℂ) : Fin 7 → ℂ :=
   fun i ↦ x (faceSlot j.1 (j.2.succAbove i))
 
-/-- **Theorem 7.2 (Local analytic closure-only exactness at `a*`, constant closure).**
+/-- **Theorem 7.2 (single-germ case at `a*`, constant closure).**
 Every face-local holomorphic eight-point 3-form `L` near the rational BKP witness `a*`
 whose signed on-shell closure along the Pfaffian star parametrization equals a constant `c`
 on a neighborhood of `z*` is locally exact modulo face constants summing to `c`:
 `L f (bkpParamCube z) = b f + d_h m f (bkpParamCube z)` near `z*`, for an analytic
-two-face primitive `m` with `d_top (d_h m) = 0`. (Extending from `a*` to arbitrary regular
-torus germs remains open in the companion manuscript.) -/
+two-face primitive `m` with `d_top (d_h m) = 0`. (The Zariski-open neighborhood extension
+`U_cl` around `a*` in Theorem 7.2 is a paper proof/computation in the manuscript and not
+formalized here; extending to arbitrary regular torus germs remains open.) -/
 theorem thm_holomorphic_conjectureH_at_star
     (L : ThreeFace → CubeField → ℂ) (hL : IsThreeCochain L)
     (ha : ∀ f, AnalyticAt ℂ (L f) aStarCube) (c : ℂ)
@@ -153,10 +154,11 @@ theorem thm_holomorphic_conjectureH_at_star
         =ᶠ[𝓝 zStar] (fun z ↦ b f + d_h m f (bkpParamCube z)) := by
   sorry
 
-/-- **Theorem 7.2 (Literal zero-closure local analytic exactness at `a*`).**
+/-- **Theorem 7.2 (single-germ case at `a*`, literal zero closure).**
 When the on-shell closure vanishes identically near `z*`, the face constants are
 absorbed into the analytic two-face primitive `m`, giving literal local exactness
-`L f (bkpParamCube z) = d_h m f (bkpParamCube z)`. -/
+`L f (bkpParamCube z) = d_h m f (bkpParamCube z)`. (The Zariski-open extension `U_cl`
+in Theorem 7.2 is a paper proof/computation and not formalized here.) -/
 theorem thm_holomorphic_conjectureH_zero_at_star
     (L : ThreeFace → CubeField → ℂ) (hL : IsThreeCochain L)
     (ha : ∀ f, AnalyticAt ℂ (L f) aStarCube)
@@ -169,11 +171,13 @@ theorem thm_holomorphic_conjectureH_zero_at_star
         =ᶠ[𝓝 zStar] (fun z ↦ d_h m f (bkpParamCube z)) := by
   sorry
 
-/-- **Proposition 3.2 (Holomorphic Four-Cube Off-Shell Stencil Exactness).**
+/-- **Proposition 3.2 (holomorphic degree-3 zero-sum case: four-cube off-shell stencil exactness).**
 For any complex four-cube field `a` and any face-local holomorphic three-cochain `M`
 analytic at `a` whose alternating eight-face sum `d_top M` vanishes on a neighborhood
 of `a`, there exists a holomorphic square-local two-cochain `m` analytic at `a`
-with `d_h m f =ᶠ[𝓝 a] M f` for every three-face `f`. -/
+with `d_h m f =ᶠ[𝓝 a] M f` for every three-face `f`. (Lower stencil cohomology degrees 0–2
+and the constant off-shell sum `C` variant of Proposition 3.2 are paper proofs / outside
+this compared declaration.) -/
 theorem thm_holomorphic_stencil_exactness (a : CubeField)
     (M : ThreeFace → CubeField → ℂ) (hM : IsThreeCochain M)
     (hMa : ∀ f, AnalyticAt ℂ (M f) a)

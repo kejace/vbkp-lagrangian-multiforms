@@ -150,10 +150,15 @@ automation:
 
 fidelity:
   divergences: >-
-    The holomorphic witness theorems—local holomorphic closure-only exactness at a*
-    (Theorem 7.2, both constant and literal zero closure), all 16 biholomorphic BKP star
-    charts and 64 face submersions at a*, holomorphic four-cube off-shell stencil exactness
-    (Proposition 3.2), holomorphic Miwa cell rigidity, holomorphic BKP corner rigidity and
+    The holomorphic witness theorems—local holomorphic closure-only exactness at the single
+    germ a* (the single-point case of Theorem 7.2, both constant and literal zero closure;
+    Theorem 7.2's extension to a nonempty Zariski-open neighborhood U_cl of a* is a paper
+    proof/computation in the manuscript and is not formalized, while extending to arbitrary
+    regular torus germs remains open), all 16 biholomorphic BKP star charts and 64 face
+    submersions at a*, holomorphic top-degree (degree-3) four-cube off-shell stencil
+    exactness for zero alternating sum d_top M = 0 (the degree-3 zero-sum part of
+    Proposition 3.2; degrees 0–2 and the constant off-shell sum C variant of Proposition 3.2
+    are paper proofs / outside the compared declaration), holomorphic Miwa cell rigidity, holomorphic BKP corner rigidity and
     planar-EL rigidity at the constant torus solution tau = 1, and holomorphic four-cube
     KP uniqueness at the specified rational torus point FormalKPCharts.point assuming
     holomorphic reference densities realizing the required derivative classes (whereas
@@ -194,21 +199,21 @@ review:
 alignment:
   namespace: "VBKPChallenge"
   statements:
-    - source: "Theorem 7.2 (Local analytic closure-only exactness at a*, constant closure)"
+    - source: "Theorem 7.2 (single-germ case at a*, constant closure)"
       lean: "VBKPChallenge.thm_holomorphic_conjectureH_at_star"
       module: "Challenge"
       status: "proved"
-      note: "Backed by Analytic.ambient_holomorphic_conjectureH_at_star; proves the case at the rational witness a* (extension to arbitrary regular torus germs remains open in the manuscript)."
-    - source: "Theorem 7.2 (Literal zero-closure local analytic exactness at a*)"
+      note: "Backed by Analytic.ambient_holomorphic_conjectureH_at_star; proves the single germ at a* (Theorem 7.2's Zariski-open neighborhood U_cl around a* is a paper proof/computation not formalized here, and extension to arbitrary regular torus germs remains open)."
+    - source: "Theorem 7.2 (single-germ case at a*, literal zero closure)"
       lean: "VBKPChallenge.thm_holomorphic_conjectureH_zero_at_star"
       module: "Challenge"
       status: "proved"
-      note: "Backed by Analytic.ambient_holomorphic_conjectureH_zero_at_star."
-    - source: "Proposition 3.2 (Holomorphic four-cube off-shell stencil exactness)"
+      note: "Backed by Analytic.ambient_holomorphic_conjectureH_zero_at_star; single germ at a* (Zariski-open extension U_cl in Theorem 7.2 is a paper proof/computation not formalized here)."
+    - source: "Proposition 3.2 (holomorphic degree-3 zero-sum off-shell stencil exactness)"
       lean: "VBKPChallenge.thm_holomorphic_stencil_exactness"
       module: "Challenge"
       status: "proved"
-      note: "Backed by Analytic.holomorphic_stencil_exactness."
+      note: "Backed by Analytic.holomorphic_stencil_exactness; covers the holomorphic degree-3 statement with zero alternating sum d_top M = 0 (degrees 0–2 and the constant off-shell sum C variant of Proposition 3.2 are paper proofs / outside this compared declaration)."
     - source: "Section 2 (All 16 biholomorphic BKP star charts & 64 face submersions at a*)"
       lean: "VBKPChallenge.thm_bkp_star_charts_at_star"
       module: "Challenge"
