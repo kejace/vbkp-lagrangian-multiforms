@@ -7,7 +7,7 @@ public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Logic.Function.DependsOn
 
 /-!
-# Comparator challenge: V-BKP Holomorphic Rigidity & Conjecture H
+# Comparator challenge: V-BKP Holomorphic Rigidity & Closure-Only Exactness at `a*`
 
 Standalone statement of the four flagship holomorphic theorems of
 *Local rigidity of eight-point BKP multiforms and uniqueness for lattice KP*
@@ -133,12 +133,13 @@ def bkpTransverseConstraints (v : Fin 16) (x : Fin 16 → ℂ) : Fin 5 → ℂ :
 def bkpFaceProjection (j : ThreeFace × Fin 8) (x : Fin 16 → ℂ) : Fin 7 → ℂ :=
   fun i ↦ x (faceSlot j.1 (j.2.succAbove i))
 
-/-- **Theorem 7.2 (Unconditional Holomorphic Conjecture H at `a*`, constant closure).**
+/-- **Theorem 7.2 (Local analytic closure-only exactness at `a*`, constant closure).**
 Every face-local holomorphic eight-point 3-form `L` near the rational BKP witness `a*`
 whose signed on-shell closure along the Pfaffian star parametrization equals a constant `c`
 on a neighborhood of `z*` is locally exact modulo face constants summing to `c`:
 `L f (bkpParamCube z) = b f + d_h m f (bkpParamCube z)` near `z*`, for an analytic
-two-face primitive `m` with `d_top (d_h m) = 0`. -/
+two-face primitive `m` with `d_top (d_h m) = 0`. (Extending from `a*` to arbitrary regular
+torus germs remains open in the companion manuscript.) -/
 theorem thm_holomorphic_conjectureH_at_star
     (L : ThreeFace → CubeField → ℂ) (hL : IsThreeCochain L)
     (ha : ∀ f, AnalyticAt ℂ (L f) aStarCube) (c : ℂ)
@@ -152,7 +153,7 @@ theorem thm_holomorphic_conjectureH_at_star
         =ᶠ[𝓝 zStar] (fun z ↦ b f + d_h m f (bkpParamCube z)) := by
   sorry
 
-/-- **Theorem 7.2 (Literal Zero-Closure Holomorphic Conjecture H at `a*`).**
+/-- **Theorem 7.2 (Literal zero-closure local analytic exactness at `a*`).**
 When the on-shell closure vanishes identically near `z*`, the face constants are
 absorbed into the analytic two-face primitive `m`, giving literal local exactness
 `L f (bkpParamCube z) = d_h m f (bkpParamCube z)`. -/

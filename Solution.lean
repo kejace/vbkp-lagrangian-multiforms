@@ -6,7 +6,7 @@ import IntegrableSystems.Variational.VBKP.Analytic.PolydiscSeries
 import IntegrableSystems.Variational.VBKP.Analytic.BKPStarChartsInstance
 
 /-!
-# Comparator solution: V-BKP Holomorphic Rigidity & Conjecture H
+# Comparator solution: V-BKP Holomorphic Rigidity & Closure-Only Exactness at `a*`
 
 Proves the four flagship theorems of `Challenge.lean` from the verified
 pure-Mathlib proofs in `IntegrableSystems.Variational.VBKP.Analytic.*`.

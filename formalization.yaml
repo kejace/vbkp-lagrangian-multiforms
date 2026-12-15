@@ -4,21 +4,27 @@ project:
   name: "Local rigidity of eight-point BKP multiforms and uniqueness for lattice KP (V-BKP)"
   description: >-
     Pure-Mathlib Lean 4 formalization of local holomorphic rigidity for eight-point
-    discrete BKP (Miwa) Lagrangian 3-forms and four-cube KP uniqueness: (1) unconditional
-    local holomorphic closure-only exactness (Conjecture H) at the rational BKP witness a*
-    for both constant and zero on-shell closure; (2) holomorphic four-cube off-shell stencil
-    exactness; (3) all sixteen biholomorphic BKP star charts and 64 seven-coordinate
-    face-projection submersions at a*; and (4) holomorphic Miwa cell rigidity, BKP corner
-    rigidity, strictly 3D planar-EL rigidity, four-cube KP uniqueness (at the specified
-    rational torus point FormalKPCharts.point, assuming holomorphic reference densities
-    realizing the required derivative classes), and the complete formal-series variational
-    census; and (5) Phase A moving-center rigidity ingredients (rank-33 det=-16 coupled-cubic
-    minor certificate, 3D opposite-square cubic kernel, coupled cubic injectivity outside the
-    proportional-normal locus, codimension>=2 non-divisoriality of the proportionality minors
-    on the representative shared square {0,1,2,3} in one star chart, rank<=367 sharpness
-    witness at tau=1, and DVR height-one pole removal). Verified across 213 Lean 4.36 module
-    files (compiled via VBKPLagrangianMultiforms, with 8,430 declarations in VBKPAxiomAudit
-    plus 35 theorems in two con-ron-verified Phase A modules) using only standard foundational
+    discrete BKP (Miwa) Lagrangian 3-forms and four-cube KP uniqueness: (1) local
+    holomorphic closure-only exactness (Theorem 7.2) at the rational BKP witness a*
+    for both constant and zero on-shell closure (extending to arbitrary regular torus
+    germs remains open in the companion manuscript); (2) holomorphic four-cube off-shell
+    stencil exactness (Proposition 3.2); (3) all sixteen biholomorphic BKP star charts
+    and 64 seven-coordinate face-projection submersions at a*; (4) holomorphic Miwa cell
+    rigidity, holomorphic BKP corner rigidity and strictly 3D planar-EL rigidity at the
+    constant solution tau = 1, four-cube KP uniqueness at the specified rational torus
+    point FormalKPCharts.point assuming holomorphic reference densities realizing the
+    required derivative classes, and a formal-series variational census at specified base
+    points and chart hypotheses (constructed charts for BKP and edge quadrics E(1,1,0),
+    E(1,-1,1) at the constant point 1, one explicit gauge-transported torus point per
+    nonzero r for E(1,r,0), and a general Miwa-type corner theorem assuming star charts,
+    corner locality, and square descent); and (5) Phase A moving-center rigidity
+    ingredients (rank-33 det=-16 coupled-cubic minor certificate, 3D opposite-square
+    cubic kernel, coupled cubic injectivity outside the proportional-normal locus,
+    codimension>=2 non-divisoriality of the proportionality minors on the representative
+    shared square {0,1,2,3} in one star chart, rank<=367 sharpness witness at tau=1, and
+    DVR height-one pole removal). Verified across 213 Lean 4.36 module files (compiled
+    via VBKPLagrangianMultiforms, with 8,430 declarations in VBKPAxiomAudit plus 35
+    theorems in two con-ron-verified Phase A modules) using only standard foundational
     axioms.
   license: "Apache-2.0"
   authors:
@@ -144,14 +150,22 @@ automation:
 
 fidelity:
   divergences: >-
-    The holomorphic witness theorems—unconditional local holomorphic Conjecture H at a*
-    (both constant and literal zero closure), all 16 biholomorphic BKP star charts and 64
-    face submersions at a*, holomorphic four-cube off-shell stencil exactness, holomorphic
-    Miwa cell rigidity, holomorphic BKP corner rigidity and planar-EL rigidity at the
-    constant torus point, and holomorphic four-cube KP uniqueness at the specified rational
-    torus point FormalKPCharts.point assuming holomorphic reference densities realizing the
-    required derivative classes (whereas manuscript Theorem 6.3 covers every torus point)—are
-    kernel-checked in pure Mathlib. In addition, the Phase A moving-center rigidity modules
+    The holomorphic witness theorems—local holomorphic closure-only exactness at a*
+    (Theorem 7.2, both constant and literal zero closure), all 16 biholomorphic BKP star
+    charts and 64 face submersions at a*, holomorphic four-cube off-shell stencil exactness
+    (Proposition 3.2), holomorphic Miwa cell rigidity, holomorphic BKP corner rigidity and
+    planar-EL rigidity at the constant torus solution tau = 1, and holomorphic four-cube
+    KP uniqueness at the specified rational torus point FormalKPCharts.point assuming
+    holomorphic reference densities realizing the required derivative classes (whereas
+    manuscript Theorem 6.3 covers every torus point)—are kernel-checked in pure Mathlib.
+    In the formal-series variational census (compare manuscript Theorem 8.1), the
+    constructed-chart results in Lean cover BKP at the constant point 1
+    (FormalBKPCharts.lean), edge quadrics E(1,1,0) and E(1,-1,1) at the constant point 1
+    (FormalEdgeQuadricCharts.lean), and one explicit gauge-transported torus point for
+    each nonzero r for E(1,r,0) (FormalEdgeQuadricGauge.lean), while the general Miwa-type
+    corner theorem assumes star charts, corner locality, and square descent as hypotheses
+    (FormalRigidityUnconditional.lean); extensions to arbitrary regular points remain
+    paper proofs. In addition, the Phase A moving-center rigidity modules
     (imported by VBKPLagrangianMultiforms and independently verified by con-ron, outside
     comparator.json) are kernel-checked in pure Mathlib:
     IntegrableSystems/Variational/VBKP/ConjH/CoupledCubicMinor.lean (716 LOC, 21 theorems:
@@ -180,12 +194,12 @@ review:
 alignment:
   namespace: "VBKPChallenge"
   statements:
-    - source: "Theorem 7.2 (Unconditional local holomorphic Conjecture H at a*, constant closure)"
+    - source: "Theorem 7.2 (Local analytic closure-only exactness at a*, constant closure)"
       lean: "VBKPChallenge.thm_holomorphic_conjectureH_at_star"
       module: "Challenge"
       status: "proved"
-      note: "Backed by Analytic.ambient_holomorphic_conjectureH_at_star."
-    - source: "Theorem 7.2 (Literal zero-closure holomorphic Conjecture H at a*)"
+      note: "Backed by Analytic.ambient_holomorphic_conjectureH_at_star; proves the case at the rational witness a* (extension to arbitrary regular torus germs remains open in the manuscript)."
+    - source: "Theorem 7.2 (Literal zero-closure local analytic exactness at a*)"
       lean: "VBKPChallenge.thm_holomorphic_conjectureH_zero_at_star"
       module: "Challenge"
       status: "proved"
